@@ -1,55 +1,31 @@
-# Zhang Haozhe — Mechanical Design Portfolio
+# Zhang Haozhe · Mechanical design portfolio
 
-A dependency-free static portfolio presenting four mechanical design studies. Built for GitHub Pages with relative asset paths and no build step.
+[View the portfolio](https://josezhz.github.io/mechanical-design-portfolio/) · [Browse projects](https://josezhz.github.io/mechanical-design-portfolio/#work) · [Watch the aircraft studies](https://josezhz.github.io/mechanical-design-portfolio/#aircraft-controls)
 
-[View the live portfolio](https://josezhz.github.io/mechanical-design-portfolio/) · [GitHub repository](https://github.com/josezhz/mechanical-design-portfolio)
+The site is plain HTML, CSS and JavaScript. Each study has a permanent link. All imagery, fonts, video and the report are stored locally so the site also works offline.
 
-## Included
+## Projects
 
-- Autonomous underwater vehicle (AUV): two CAD assembly views highlighting Zhang Haozhe’s design of the soft gripper and hydrophone unit.
-- Deployable solar array: drone integration view beside an automatically looping unfold–fold GIF, plus configuration views and a matching looping video.
-- X-525 aircraft: muted looping animation shown directly on the project card, plus four control-surface animations (rudder, flap, elevator and aileron), a rendering, three-view drawing and downloadable report.
-- Micro-drone iterations: annotated V1/V2 hardware comparison.
-- Responsive layouts, project filters, accessible native project dialogs, native video controls, reduced-motion support and useful links without JavaScript.
+| Study | What to look for |
+| --- | --- |
+| [EIC drone assembly](https://josezhz.github.io/mechanical-design-portfolio/#eic-detail) | Four curved propeller guards and an ESP32-S3-EYE camera case on a quadrotor. |
+| [X-525 aircraft](https://josezhz.github.io/mechanical-design-portfolio/#aircraft-detail) | Aircraft turntable, control surface animations, dimensioned drawing and [structural analysis report](assets/aircraft-design-report.pdf). |
+| [KEVIN 3.3.0 AUV](https://josezhz.github.io/mechanical-design-portfolio/#underwater-detail) | Zhang Haozhe designed the soft gripper and hydrophone unit. The team vehicle and external frame provide context for both subsystems. |
+| [MK4S enclosure](https://josezhz.github.io/mechanical-design-portfolio/#mk4s-detail) | Workshop photograph, CAD assembly, corner, hinge and extrusion details. |
+| [N2 roller conveyor](https://josezhz.github.io/mechanical-design-portfolio/#n2-detail) | One-metre conveyor, support frame and drive components. |
+| [Micro-drone prototypes](https://josezhz.github.io/mechanical-design-portfolio/#micro-drone-detail) | Annotated V1 and V2 hardware comparison. |
+| [Deployable solar array](https://josezhz.github.io/mechanical-design-portfolio/#solar-detail) | Repeating 1.5× unfold–fold GIF, drone integration, folded and deployed configurations and a video with playback controls. |
 
-## Preview
+The landing page shows assembled and exploded renderings of the KEVIN external frame. The orange caps and metallic finishes distinguish components in the illustration. The repository contains presentation media only, with no editable CAD assemblies.
 
-Open `index.html` directly, or run this command in the repository and visit `http://localhost:8000`:
+## Preview and maintain
 
-```sh
-python -m http.server 8000
-```
+Open `index.html` after extracting the ZIP. For a local web preview, run `python -m http.server 8000 --bind 127.0.0.1` in this folder and visit [localhost](http://127.0.0.1:8000/).
 
-No package manager, framework or external font service is required.
+- Edit the project index and corresponding study together in `index.html`. Keep them in the same order and preserve the existing fragment IDs for shared links.
+- `styles.css` contains the responsive layout, display sizes and frame positions. The five frame images share a single orthographic camera.
+- `script.js` manages the frame, filters, media playback and project reader. Visitors can close the reader with Escape and move between projects with the left and right arrow keys. When a media choice has focus, the arrow keys change that selection instead.
+- The index pauses off-screen motion and respects reduced-motion preferences. The project text and media also remain accessible without JavaScript.
+- GitHub Pages publishes the root of `main`. No package installation or build is required.
 
-## Publish with GitHub Pages
-
-1. Push this directory to the `main` branch of a public GitHub repository.
-2. In **Settings → Pages**, choose **Deploy from a branch**.
-3. Select **main** and **/ (root)**, then save.
-4. GitHub Pages will provide the live URL after deployment completes.
-
-The `.nojekyll` file makes this a plain static site. Keep all assets under `assets/` and preserve relative links so the site works under a repository subpath.
-
-## Edit the content
-
-- `index.html`: identity, homepage summaries, navigation and links.
-- `script.js`: detailed project narratives, galleries and filters.
-- `styles.css`: colours, typography, layout and responsive rules.
-- `assets/`: original project screenshots, web-optimised videos and the aircraft report.
-
-The GitHub profile is `https://github.com/josezhz`. There is no invented email address, job title, employment history or project-performance claim.
-
-## Content and attribution
-
-This is a preliminary edition based on the supplied project materials. Zhang Haozhe confirmed responsibility for designing the AUV’s soft gripper and hydrophone unit. The full AUV assembly provides context for those contributions. Other team credits, dates and individual responsibilities can be added when available; the site does not assert sole authorship of unspecified team projects.
-
-The X-525 numerical details come from `Aircraft Design_Zhang Haozhe.pdf`, principally pages 3–9. Reported FEA outputs are described as model results, with their stated assumptions; they are not presented as flight-test results or certification evidence.
-
-Project-card animations run without opening a dialog. Each has a pause/play button, and reduced-motion preferences start the animations paused. The solar GIF uses the updated `WithSolarPanels.mp4` clip, with long static holds trimmed. Its motion plays forward and backward at 12 frames per second (1.5× the source’s 8 fps), making a 2.83-second cycle with approximately 0.16–0.17 seconds at each turnaround. The downloadable solar MP4 uses the same cycle. The aircraft uses muted, inline, looping MP4 playback for image quality and download efficiency.
-
-Original screenshot pixels are preserved; the webpage crops application chrome with CSS. Video files are H.264 MP4 encodes with audio retained and fast-start metadata. The PDF is unchanged. The aircraft preview is extracted from the supplied video; the three-view drawing is rendered from page 2 of the report.
-
-The four control-surface clips are displayed together on the homepage and are individually selectable in the aircraft project viewer. They retain the supplied motion timing at 30 fps, use 720-pixel-high H.264 encodes with AAC audio, and play muted in a loop. Each has a pause button and a direct video link; reduced-motion preferences start playback paused.
-
-Project-media rights remain with their respective owners. No open-source licence is asserted for the supplied imagery or report.
+The local Inter, Inter Tight and IBM Plex Mono fonts include their Open Font License texts in [assets/fonts](assets/fonts/).
