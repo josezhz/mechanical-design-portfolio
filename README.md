@@ -16,6 +16,8 @@ The site is plain HTML, CSS and JavaScript. Each study has a permanent link. All
 | [Micro-drone prototypes](https://josezhz.github.io/mechanical-design-portfolio/#micro-drone-detail) | Annotated V1 and V2 hardware comparison. |
 | [Deployable solar array](https://josezhz.github.io/mechanical-design-portfolio/#solar-detail) | Repeating 1.5× unfold–fold GIF, drone integration, folded and deployed configurations and a video with playback controls. |
 
+Thumbnail logos identify the CAD software used for the models. KEVIN and the solar array use SOLIDWORKS. AgriFly, the X-525 and its control surfaces, the printer enclosure, the conveyor and the micro-drone prototypes use Autodesk Fusion. The application icons belong to Dassault Systèmes and Autodesk respectively.
+
 The cover starts with the landing gear extended and alternates with the in-flight view every five seconds. Visitors can pause the slideshow or choose either view. These two original renders come from the opening and closing slides of *X-525 Bridging the Gap*. Select the aircraft to open the full study. The KEVIN gallery includes a separate team frame reference with assembled and exploded views. The repository contains presentation media only, with no editable CAD assemblies.
 
 ## Preview and maintain

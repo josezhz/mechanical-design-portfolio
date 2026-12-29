@@ -117,14 +117,21 @@ sup{font:500 .95rem/1 var(--mono);vertical-align:top;display:inline-block;margin
 .project{position:relative;isolation:isolate;min-width:0;scroll-margin-top:25px}
 .cover,.clip,.plate{position:relative;display:grid;place-items:center;overflow:hidden;background:#eaf2f8;border-radius:11px;isolation:isolate}
 .cover{aspect-ratio:1.48}
+.cad-logo{position:absolute;top:12px;left:12px;width:34px;height:34px;padding:5px;border-radius:8px;
+  z-index:1;background:#fffffff5;box-shadow:0 1px 4px #0d294324,0 0 0 1px #0d29430a}
+.cover .cad-logo{pointer-events:none}
+.list .cad-logo{top:5px;left:5px;width:21px;height:21px;padding:3px;border-radius:5px}
+.micro-drone .cad-logo{left:auto;right:12px}
+.list .micro-drone .cad-logo{right:5px}
+.clip .cad-logo{width:30px;height:30px;padding:4px}
 .shot,.panels{display:grid;place-items:center;width:100%;height:100%;overflow:hidden;position:relative}
 .shot img,.panels img{position:absolute;object-fit:contain;height:100%;inset:0}
 .cover .shot img,.cover video{transition:scale .42s cubic-bezier(.32,0,.22,1)}
 .project:not(.micro-drone):hover .shot img,.project:hover .cover video{scale:1.035}
-:is(.eic,.n2) .cover img{padding:5%;filter:drop-shadow(0 9px 6px #22334421)}
+:is(.eic,.n2) .cover .shot img{padding:5%;filter:drop-shadow(0 9px 6px #22334421)}
 .n2 .cover{background:#e6eef4}
 .eic .cover{background:linear-gradient(155deg,#eff7fd,#d8e8f6)}
-.eic .cover img{padding:6%}
+.eic .cover .shot img{padding:6%}
 .mk4s .cover{grid-template-columns:1fr 1fr;background:white;gap:2px}
 .mk4s .model{background:linear-gradient(145deg,#f0f6fb,#d9e7f2)}
 .mk4s .model img{padding:7%;filter:drop-shadow(0 8px 6px #16375920)}
@@ -132,7 +139,7 @@ sup{font:500 .95rem/1 var(--mono);vertical-align:top;display:inline-block;margin
 .list .mk4s .cover{gap:1px}
 .list .mk4s .model img{padding:4%}
 .micro-drone .cover{background:#e6eef4}
-.micro-drone .cover img{object-fit:contain;background:#f3f8fc}
+.micro-drone .cover .shot img{object-fit:contain;background:#f3f8fc}
 .aircraft .cover{background:#c6c6c6}
 .aircraft .cover video{position:absolute;width:118%;max-width:none;clip-path:inset(5% 0 0)}
 .underwater .cover{background:#eaf2fb}
@@ -143,7 +150,7 @@ sup{font:500 .95rem/1 var(--mono);vertical-align:top;display:inline-block;margin
 .cover .front{height:auto;width:89%;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent,#000 4% 96%,transparent),linear-gradient(transparent,#000 5% 92%,transparent);mask-composite:intersect}
 .solar{grid-column:1/-1}
 .solar .cover{display:grid;grid-template-columns:55% 45%;aspect-ratio:3.82;background:#ecf4fa}
-.solar .cover>*:not(button){mix-blend-mode:multiply}
+.solar .cover>:is(.panels,.shot){mix-blend-mode:multiply}
 .solar .cover .shot{width:auto;max-width:100%;mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent)}
 .panels img{object-fit:cover;mask-image:linear-gradient(90deg,#000 88%,transparent)}
 .summary{padding:18px 12px 0 1px}
