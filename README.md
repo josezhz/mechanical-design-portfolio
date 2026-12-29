@@ -10,7 +10,7 @@ The site is plain HTML, CSS and JavaScript. Each study has a permanent link. All
 | --- | --- |
 | [AgriFly](https://josezhz.github.io/mechanical-design-portfolio/#eic-detail) | Drone-based solution for vertical farm monitoring with a forward-facing camera and curved propeller guards. |
 | [X-525 aircraft](https://josezhz.github.io/mechanical-design-portfolio/#aircraft-detail) | Aircraft turntable, control surface animations, dimensioned drawing and [structural analysis report](assets/aircraft-design-report.pdf). |
-| [KEVIN 3.3.0 AUV](https://josezhz.github.io/mechanical-design-portfolio/#underwater-detail) | Zhang Haozhe designed the soft gripper and hydrophone unit. The team vehicle and external frame provide context for both subsystems. |
+| [KEVIN 3.3.0 AUV](https://josezhz.github.io/mechanical-design-portfolio/#underwater-detail) | Zhang Haozhe designed the soft gripper and hydrophone unit. [Explore the 24-part hydrophone case](https://josezhz.github.io/mechanical-design-portfolio/#hydrophone-case). The team vehicle and external frame provide context for both subsystems. |
 | [DIY 3D printer enclosure](https://josezhz.github.io/mechanical-design-portfolio/#mk4s-detail) | Side-by-side CAD and workshop views of the Prusa MK4S enclosure with corner, hinge and extrusion details. |
 | [Gravity roller conveyor](https://josezhz.github.io/mechanical-design-portfolio/#n2-detail) | Ten rollers and a one-metre support frame. |
 | [Micro-drone prototypes](https://josezhz.github.io/mechanical-design-portfolio/#micro-drone-detail) | Annotated V1 and V2 hardware comparison. |
@@ -18,7 +18,7 @@ The site is plain HTML, CSS and JavaScript. Each study has a permanent link. All
 
 Thumbnail logos identify the CAD software used for the models. KEVIN and SolarFly use SOLIDWORKS. AgriFly, the X-525 and its control surfaces, the printer enclosure, the conveyor and the micro-drone prototypes use Autodesk Fusion. The application icons belong to Dassault Systèmes and Autodesk respectively.
 
-The cover starts with the landing gear extended and alternates with the in-flight view every five seconds. Visitors can pause the slideshow or choose either view. These two original renders come from the opening and closing slides of *X-525 Bridging the Gap*. Select the aircraft to open the full study. The KEVIN gallery opens with a three-quarter render of the team vehicle. It also includes the underside, close-ups of the soft gripper, hydrophone unit and arm linkage, original SOLIDWORKS views and a separate team frame reference with assembled and exploded views. The repository contains presentation media only, with no editable CAD assemblies.
+The cover starts with the landing gear extended and alternates with the in-flight view every five seconds. Visitors can pause the slideshow or choose either view. These two original renders come from the opening and closing slides of *X-525 Bridging the Gap*. Select the aircraft to open the full study. The KEVIN gallery opens with a three-quarter render of the team vehicle. It also includes the underside, close-ups of the soft gripper, hydrophone unit and arm linkage, original SOLIDWORKS views and a separate team frame reference with assembled and exploded views. The labelled exploded view of the hydrophone case uses the original SOLIDWORKS geometry, with illustrative spacing and finishes. It switches to a vertical layout on phones. The repository contains presentation media only, with no editable CAD assemblies.
 
 ## Preview and maintain
 

@@ -146,6 +146,12 @@ sup{font:500 .95rem/1 var(--mono);vertical-align:top;display:inline-block;margin
 .studio img{filter:drop-shadow(0 10px 8px #0b284525)}
 .plate .studio img{padding:4px 0}
 .plate .studio.hydrophone img{mix-blend-mode:multiply;filter:none}
+#hydrophone-case{scroll-margin-top:74px}
+#hydrophone-case .plate{height:auto;aspect-ratio:1.92}
+@media(max-width:640px){
+  #hydrophone-case .plate{aspect-ratio:2/3;max-height:680px}
+  #hydrophone-case .full{bottom:9px;right:9px}
+}
 .cad-source{font-weight:550;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .expanded,.folded{aspect-ratio:1.39}
 .shot:is(.expanded,.folded) img{width:142%;max-width:none;left:-36%;top:-5.8%;height:auto}

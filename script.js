@@ -184,9 +184,25 @@ function displayMedia(study, index) {
 }
 for (const study of studies) {
   many('.choices button', study).forEach((button, i) => {
-    button.onclick = () => displayMedia(study, i);
+    button.onclick = () => {
+      displayMedia(study, i);
+      const figure = many('.gallery figure', study)[i];
+      const target = '#' + (figure.id || study.id);
+      if (location.hash !== target) history.replaceState(history.state, '', target);
+    };
   });
 }
+
+// Open the same high-resolution orientation that the visitor is looking at.
+const caseSource = one('#hydrophone-case source');
+const portraitCase = matchMedia(caseSource.media);
+function syncCaseLink() {
+  one('#hydrophone-case .full').href = portraitCase.matches
+    ? caseSource.srcset
+    : one('#hydrophone-case img').src;
+}
+portraitCase.addEventListener('change', syncCaseLink);
+syncCaseLink();
 
 // Move the complete article into the dialog, retaining the same content offline.
 const siteTitle = document.title;
@@ -199,8 +215,11 @@ function releaseStudy() {
   library.append(current);
   current = null;
 }
-function openStudy(study) {
-  if (current === study) return;
+function openStudy(study, index = 0) {
+  if (current === study) {
+    displayMedia(study, index);
+    return;
+  }
   if (!dialog.open) {
     returnFocus = document.activeElement;
     const visible = studies.filter((_, i) => !cards[i].hidden);
@@ -216,7 +235,7 @@ function openStudy(study) {
   dialog.setAttribute('aria-labelledby', title.id);
   one('.position', dialog).textContent = 'Project ' + (browse.indexOf(study) + 1) + ' / ' + browse.length;
   for (const button of many('.previous,.next', dialog)) button.hidden = browse.length === 1;
-  displayMedia(study, 0);
+  displayMedia(study, index);
   dialog.scrollTop = 0;
 }
 function hideStudy() {
@@ -229,6 +248,12 @@ function hideStudy() {
 }
 function route() {
   const hash = location.hash.slice(1);
+  const figure = document.getElementById(hash);
+  if (figure?.matches('.study .gallery figure')) {
+    const project = figure.closest('.study');
+    openStudy(project, many('.gallery figure', project).indexOf(figure));
+    return;
+  }
   const study = studies.find(item => item.id === hash || (hash === 'micro-detail' && item.id === 'micro-drone-detail'));
   if (study) {
     openStudy(study);
