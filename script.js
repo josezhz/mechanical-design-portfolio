@@ -34,6 +34,17 @@ document.addEventListener('keydown', event => {
   }
 });
 
+// Keep the selected aircraft view until the visitor changes it.
+for (const button of many('.view-toggle button')) {
+  button.onclick = () => {
+    select(button);
+    const view = button.getAttribute('aria-controls');
+    for (const image of many('.airview img')) {
+      image.setAttribute('aria-hidden', String(image.id !== view));
+    }
+  };
+}
+
 // All three frame parts use the same orthographic camera as the two finished renders.
 let frameTimer;
 for (const button of many('.switch button')) {
@@ -173,10 +184,7 @@ function openStudy(study) {
   dialog.setAttribute('aria-labelledby', title.id);
   one('.position', dialog).textContent = 'Project ' + (browse.indexOf(study) + 1) + ' / ' + browse.length;
   for (const button of many('.previous,.next', dialog)) button.hidden = browse.length === 1;
-  const part = history.state?.part;
-  const figures = many('.gallery figure', study);
-  const index = part ? figures.findIndex(figure => figure.dataset.part === part) : 0;
-  displayMedia(study, Math.max(0, index));
+  displayMedia(study, 0);
   dialog.scrollTop = 0;
 }
 function hideStudy() {
@@ -218,7 +226,7 @@ for (const link of many('a[href$="-detail"]')) {
   link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
-    history.pushState({ fromIndex: true, part: link.dataset.part }, '', link.hash);
+    history.pushState({ fromIndex: true }, '', link.hash);
     route();
   });
 }

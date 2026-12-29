@@ -16,15 +16,15 @@ The site is plain HTML, CSS and JavaScript. Each study has a permanent link. All
 | [Micro-drone prototypes](https://josezhz.github.io/mechanical-design-portfolio/#micro-drone-detail) | Annotated V1 and V2 hardware comparison. |
 | [Deployable solar array](https://josezhz.github.io/mechanical-design-portfolio/#solar-detail) | Repeating 1.5× unfold–fold GIF, drone integration, folded and deployed configurations and a video with playback controls. |
 
-The cover features Zhang Haozhe’s soft gripper and hydrophone unit. Select either label to open its CAD view. The KEVIN gallery includes a separate team frame reference with assembled and exploded views. The repository contains presentation media only, with no editable CAD assemblies.
+The cover features the X-525 in flight and with its landing gear extended. These two original renders come from the closing and opening slides of *X-525 Bridging the Gap*. Select the aircraft to open the full study. The KEVIN gallery includes a separate team frame reference with assembled and exploded views. The repository contains presentation media only, with no editable CAD assemblies.
 
 ## Preview and maintain
 
 Open `index.html` after extracting the ZIP. For a local web preview, run `python -m http.server 8000 --bind 127.0.0.1` in this folder and visit [localhost](http://127.0.0.1:8000/).
 
 - Edit the project index and corresponding study together in `index.html`. Keep them in the same order and preserve the existing fragment IDs for shared links.
-- `styles.css` contains the responsive layout, subsystem callouts and frame positions. The five frame images share a single orthographic camera.
-- `script.js` manages the cover links, frame, filters, media playback and project reader. Visitors can close the reader with Escape and move between projects with the left and right arrow keys. When a media choice has focus, the arrow keys change that selection instead.
+- `styles.css` contains the responsive layout, aircraft views and frame positions. The five frame images share a single orthographic camera.
+- `script.js` manages the aircraft view selector, frame, filters, media playback and project reader. Visitors can close the reader with Escape and move between projects with the left and right arrow keys. When a media choice has focus, the arrow keys change that selection instead.
 - The index pauses off-screen motion and respects reduced-motion preferences. The project text and media also remain accessible without JavaScript.
 - GitHub Pages publishes the root of `main`. No package installation or build is required.
 

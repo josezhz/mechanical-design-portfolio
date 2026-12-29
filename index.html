@@ -3,22 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7f8">
+  <meta name="theme-color" content="#f3f8fc">
   <meta name="description" content="Mechanical design by Zhang Haozhe. Explore underwater robots, aircraft structures, drone hardware and workshop equipment through CAD assemblies, motion studies and physical builds.">
   <meta property="og:title" content="Zhang Haozhe — Mechanical Design Portfolio">
   <meta property="og:description" content="Seven projects in robotics, aerospace, equipment and mechanism design.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://josezhz.github.io/mechanical-design-portfolio/assets/auv-gripper.webp">
-  <meta property="og:image:alt" content="Zhang Haozhe’s soft gripper for the KEVIN underwater vehicle">
+  <meta property="og:image" content="https://josezhz.github.io/mechanical-design-portfolio/assets/x525-flight.png">
+  <meta property="og:image:alt" content="X-525 twin-engine aircraft in blue and white, seen from below">
   <meta property="og:url" content="https://josezhz.github.io/mechanical-design-portfolio/">
   <link rel="canonical" href="https://josezhz.github.io/mechanical-design-portfolio/">
   <title>Zhang Haozhe — Mechanical Design Portfolio</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.svg?v=7" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/auv-gripper.webp" as="image">
-  <link rel="preload" href="assets/auv-hydrophone.webp" as="image">
-  <link rel="stylesheet" href="styles.css?v=6">
-  <script defer src="script.js?v=6"></script>
+  <link rel="preload" href="assets/x525-flight.png" as="image">
+  <link rel="stylesheet" href="styles.css?v=7">
+  <script defer src="script.js?v=7"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -41,7 +40,7 @@
   <a href="#main" class="skip">Skip to content</a>
   <header class="mast">
     <div class="wrap bar">
-      <a class="identity" href="#top"><img width="35" height="35" src="assets/favicon.svg" alt="">Zhang Haozhe</a>
+      <a class="identity" href="#top"><img width="35" height="35" src="assets/favicon.svg?v=7" alt="">Zhang Haozhe</a>
       <nav aria-label="Main" id="nav"><a href="#work">Projects</a><a href="#aircraft-controls">Motion studies</a><a href="#about">About</a></nav>
       <a href="https://github.com/josezhz" target="_blank" rel="noopener" class="gh"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
       <button class="js menu" aria-label="Navigation menu" aria-controls="nav" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
@@ -53,23 +52,24 @@
         <div class="copy">
           <p class="eyebrow">Mechanical design portfolio</p>
           <h1 id="headline">Zhang<br>Haozhe<span>.</span></h1>
-          <p class="bio">I design mechanical systems for underwater robots, aircraft and workshop equipment.</p>
+          <p class="bio">I design mechanical systems for aircraft, underwater robots and workshop equipment.</p>
           <a href="#work" class="primary">Browse projects <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
         </div>
-        <figure class="model">
-          <div class="subsystems">
-            <img class="gripper" src="assets/auv-gripper.webp" width="1880" height="1320" fetchpriority="high" alt="Soft gripper with two lattice jaws and a cylindrical actuator">
-            <img class="hydrophone" src="assets/auv-hydrophone.webp" width="1710" height="1260" alt="Hydrophone cage and transparent electronics enclosure">
-            <svg class="drawing" viewBox="0 0 1000 680" aria-hidden="true">
-              <path d="M222 314 114 194 H25"/>
-              <path class="hydro-wide" d="M846 397 930 313 V196 H762"/>
-              <path class="hydro-compact" d="M846 397 964 318 V266 H717"/>
-              <circle cx="222" cy="314" r="6"/><circle cx="846" cy="397" r="6"/>
-            </svg>
-            <a class="anno grip-link" href="#underwater-detail" data-part="gripper"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Soft gripper</a>
-            <a class="anno hydro-link" href="#underwater-detail" data-part="hydrophone"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Hydrophone unit</a>
-          </div>
-          <figcaption>I designed both subsystems for the <a href="#underwater-detail">KEVIN 3.3.0 AUV</a>.</figcaption>
+        <figure class="showcase">
+          <a class="airview" href="#aircraft-detail" aria-label="Explore the X-525 aircraft project">
+            <img id="flight" src="assets/x525-flight.png" width="1920" height="823" fetchpriority="high" alt="X-525 in flight, seen from below with both engines in view">
+            <img id="gear-down" src="assets/x525-gear-down.png" width="1920" height="823" fetchpriority="low" alt="X-525 in profile with its landing gear extended" aria-hidden="true">
+          </a>
+          <figcaption>
+            <a class="feature-name" href="#aircraft-detail">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2q1.5 0 1.5 3v4l8 5v1.7l-8-2.3v5.1l2.5 2v1L12 21l-4 .5v-1l2.5-2v-5.1l-8 2.3V14l8-5V5Q10.5 2 12 2Z"/></svg>
+              X-525 aircraft <span>View project</span>
+            </a>
+            <div class="view-toggle js" role="group" aria-label="X-525 view">
+              <button type="button" aria-pressed="true" aria-controls="flight">In flight</button>
+              <button type="button" aria-pressed="false" aria-controls="gear-down">Gear down</button>
+            </div>
+          </figcaption>
         </figure>
       </div>
     </section>
@@ -309,13 +309,13 @@
         <p class="lead">I designed the soft gripper and hydrophone unit for KEVIN 3.3.0, a team-built autonomous underwater vehicle. Both assemblies fit underneath the main frame, alongside the thrusters and electronics.</p>
       </header>
       <div class="gallery">
-        <figure data-part="gripper">
+        <figure>
           <div class="plate"><span class="shot"><img src="assets/auv-gripper.webp" alt="Pair of open lattice jaws at the end of a cylindrical gripper" loading="lazy"></span>
             <a href="assets/auv-gripper.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Soft gripper in a new tab</span></a>
           </div>
           <figcaption class="no-js">Soft gripper</figcaption>
         </figure>
-        <figure data-part="hydrophone">
+        <figure>
           <div class="plate"><span class="shot"><img src="assets/auv-hydrophone.webp" alt="Hydrophone cage alongside the clear electronics box" loading="lazy"></span>
             <a href="assets/auv-hydrophone.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Hydrophone unit in a new tab</span></a>
           </div>
