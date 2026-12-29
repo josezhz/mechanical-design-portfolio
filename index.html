@@ -8,15 +8,17 @@
   <meta property="og:title" content="Zhang Haozhe — Mechanical Design Portfolio">
   <meta property="og:description" content="Seven projects in robotics, aerospace, equipment and mechanism design.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://josezhz.github.io/mechanical-design-portfolio/assets/eic.png">
+  <meta property="og:image" content="https://josezhz.github.io/mechanical-design-portfolio/assets/auv-gripper.webp">
+  <meta property="og:image:alt" content="Zhang Haozhe’s soft gripper for the KEVIN underwater vehicle">
   <meta property="og:url" content="https://josezhz.github.io/mechanical-design-portfolio/">
   <link rel="canonical" href="https://josezhz.github.io/mechanical-design-portfolio/">
   <title>Zhang Haozhe — Mechanical Design Portfolio</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/frame-exploded.webp" as="image">
-  <link rel="stylesheet" href="styles.css?v=5">
-  <script defer src="script.js?v=5"></script>
+  <link rel="preload" href="assets/auv-gripper.webp" as="image">
+  <link rel="preload" href="assets/auv-hydrophone.webp" as="image">
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script defer src="script.js?v=6"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -55,27 +57,19 @@
           <a href="#work" class="primary">Browse projects <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
         </div>
         <figure class="model">
-          <div class="frame">
-            <div class="pieces" aria-hidden="true">
-              <img src="assets/frame-rear.webp" alt="" class="rear">
-              <img src="assets/frame-front.webp" alt="">
-              <img src="assets/frame-caps.webp" alt="" class="caps">
-            </div>
-            <img class="render" src="assets/frame-exploded.webp" alt="Exploded view of the KEVIN external frame with orange end caps" fetchpriority="high" width="2180" height="1570">
-            <svg class="drawing" viewBox="0 0 1000 720" aria-hidden="true">
-              <path d="M532 221 410 99 H277M660 440 765 545 H914"/>
-              <circle cx="532" cy="221" r="6"/><circle cx="660" cy="440" r="6"/>
+          <div class="subsystems">
+            <img class="gripper" src="assets/auv-gripper.webp" width="1880" height="1320" fetchpriority="high" alt="Soft gripper with two lattice jaws and a cylindrical actuator">
+            <img class="hydrophone" src="assets/auv-hydrophone.webp" width="1710" height="1260" alt="Hydrophone cage and transparent electronics enclosure">
+            <svg class="drawing" viewBox="0 0 1000 680" aria-hidden="true">
+              <path d="M222 314 114 194 H25"/>
+              <path class="hydro-wide" d="M846 397 930 313 V196 H762"/>
+              <path class="hydro-compact" d="M846 397 964 318 V266 H717"/>
+              <circle cx="222" cy="314" r="6"/><circle cx="846" cy="397" r="6"/>
             </svg>
-            <span class="anno a">Rear frame</span>
-            <span class="anno b">Front frame</span>
+            <a class="anno grip-link" href="#underwater-detail" data-part="gripper"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Soft gripper</a>
+            <a class="anno hydro-link" href="#underwater-detail" data-part="hydrophone"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Hydrophone unit</a>
           </div>
-          <figcaption>
-            <a href="#underwater-detail"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg> KEVIN 3.3.0 <span>/</span> AUV frame</a>
-            <div class="switch js" role="group" aria-label="Frame configuration">
-              <button aria-pressed="true" data-state="exploded"><svg class="icon" aria-hidden="true"><use href="#i-explode"/></svg>Exploded</button>
-              <button aria-pressed="false" data-state="assembled"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg>Assembled</button>
-            </div>
-          </figcaption>
+          <figcaption>I designed both subsystems for the <a href="#underwater-detail">KEVIN 3.3.0 AUV</a>.</figcaption>
         </figure>
       </div>
     </section>
@@ -125,7 +119,7 @@
           <div class="summary">
             <span class="kind">Robotics</span>
             <h3><a href="#underwater-detail">KEVIN 3.3.0 AUV</a></h3>
-            <p>Soft gripper and hydrophone unit</p>
+            <p>I designed the soft gripper and hydrophone unit.</p>
           </div>
           <span aria-hidden="true" class="open"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
         </article>
@@ -315,13 +309,13 @@
         <p class="lead">I designed the soft gripper and hydrophone unit for KEVIN 3.3.0, a team-built autonomous underwater vehicle. Both assemblies fit underneath the main frame, alongside the thrusters and electronics.</p>
       </header>
       <div class="gallery">
-        <figure>
+        <figure data-part="gripper">
           <div class="plate"><span class="shot"><img src="assets/auv-gripper.webp" alt="Pair of open lattice jaws at the end of a cylindrical gripper" loading="lazy"></span>
             <a href="assets/auv-gripper.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Soft gripper in a new tab</span></a>
           </div>
           <figcaption class="no-js">Soft gripper</figcaption>
         </figure>
-        <figure>
+        <figure data-part="hydrophone">
           <div class="plate"><span class="shot"><img src="assets/auv-hydrophone.webp" alt="Hydrophone cage alongside the clear electronics box" loading="lazy"></span>
             <a href="assets/auv-hydrophone.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Hydrophone unit in a new tab</span></a>
           </div>
@@ -345,17 +339,26 @@
           </div>
           <figcaption class="no-js">Underside</figcaption>
         </figure>
-        <figure>
-          <div class="plate"><span class="shot"><img src="assets/frame-exploded.webp" alt="KEVIN front frame, rear frame and caps separated along their centreline" loading="lazy"></span>
-            <a href="assets/frame-exploded.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Frame in a new tab</span></a>
+        <figure class="team-frame">
+          <div class="plate">
+          <div class="frame">
+            <div class="pieces" aria-hidden="true">
+              <img loading="lazy" src="assets/frame-rear.webp" alt="" class="rear">
+              <img loading="lazy" src="assets/frame-front.webp" alt="">
+              <img loading="lazy" src="assets/frame-caps.webp" alt="" class="caps">
+            </div>
+            <img class="render" src="assets/frame-exploded.webp" alt="Exploded view of the KEVIN external frame with orange end caps" loading="lazy" width="2180" height="1570">
           </div>
-          <figcaption class="no-js">Frame</figcaption>
-        </figure>
-        <figure>
-          <div class="plate"><span class="shot"><img src="assets/frame-assembled.webp" alt="Frame with the caps installed" loading="lazy"></span>
-            <a href="assets/frame-assembled.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Assembled in a new tab</span></a>
+            <a href="assets/frame-exploded.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open team frame render in a new tab</span></a>
           </div>
-          <figcaption class="no-js">Assembled</figcaption>
+          <figcaption>
+            <span>Team reference · KEVIN external frame</span>
+            <div class="switch js" role="group" aria-label="Frame configuration">
+              <button aria-pressed="true" data-state="exploded"><svg class="icon" aria-hidden="true"><use href="#i-explode"/></svg>Exploded</button>
+              <button aria-pressed="false" data-state="assembled"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg>Assembled</button>
+            </div>
+            <a href="assets/frame-assembled.webp" class="no-js file">See assembled frame</a>
+          </figcaption>
         </figure>
         <div class="choices js" role="group" aria-label="Project media">
           <button type="button" aria-pressed="true">Soft gripper</button>
@@ -363,15 +366,14 @@
           <button type="button" aria-pressed="false">Arm linkage</button>
           <button type="button" aria-pressed="false">Vehicle</button>
           <button type="button" aria-pressed="false">Underside</button>
-          <button type="button" aria-pressed="false">Frame</button>
-          <button type="button" aria-pressed="false">Assembled</button>
+          <button type="button" aria-pressed="false">Team frame</button>
         </div>
       </div>
       <div class="notes">
         <section><h3>Soft gripper</h3><p>Two opposing jaws use an open lattice along their gripping faces. The cylindrical arm places the jaws ahead of the frame so they can close around an object.</p></section>
         <section><h3>Hydrophone unit</h3><p>The sensor sits in an open cage next to the electronics enclosure. A mounting plate connects the cage to the vehicle, leaving the lower end of the sensor exposed to the water.</p></section>
       </div>
-      <p class="note">The frame views show how the team’s vehicle fits together. The render uses illustrative finishes to distinguish the parts.</p>
+      <p class="note">My contribution was the soft gripper and hydrophone unit. The vehicle and external frame are shown for context. The frame render uses illustrative finishes to distinguish the parts.</p>
     </article>
     <article class="study" id="mk4s-detail">
       <header>

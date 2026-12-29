@@ -35,8 +35,6 @@ document.addEventListener('keydown', event => {
 });
 
 // All three frame parts use the same orthographic camera as the two finished renders.
-const assembledRender = new Image();
-assembledRender.src = 'assets/frame-assembled.webp';
 let frameTimer;
 for (const button of many('.switch button')) {
   button.onclick = () => {
@@ -50,6 +48,7 @@ for (const button of many('.switch button')) {
     frame.classList.toggle('assembled', assembled);
     render.alt = (assembled ? 'Assembled' : 'Exploded') + ' view of the KEVIN external frame with orange end caps';
     render.src = 'assets/frame-' + button.dataset.state + '.webp';
+    one('.team-frame .full').href = render.src;
     frameTimer = setTimeout(() => frame.classList.remove('moving'), animate ? 705 : 0);
   };
 }
@@ -131,8 +130,9 @@ function displayMedia(study, index) {
   if (buttons[index]) select(buttons[index]);
   many('.gallery figure', study).forEach((figure, i) => {
     figure.hidden = i !== index;
-    const image = one('img', figure);
-    if (image && !figure.hidden) image.loading = 'eager';
+    if (!figure.hidden) {
+      for (const image of many('img', figure)) image.loading = 'eager';
+    }
     const video = one('video', figure);
     if (!video) return;
     if (figure.hidden || reduced.matches) video.pause();
@@ -173,7 +173,10 @@ function openStudy(study) {
   dialog.setAttribute('aria-labelledby', title.id);
   one('.position', dialog).textContent = 'Project ' + (browse.indexOf(study) + 1) + ' / ' + browse.length;
   for (const button of many('.previous,.next', dialog)) button.hidden = browse.length === 1;
-  displayMedia(study, 0);
+  const part = history.state?.part;
+  const figures = many('.gallery figure', study);
+  const index = part ? figures.findIndex(figure => figure.dataset.part === part) : 0;
+  displayMedia(study, Math.max(0, index));
   dialog.scrollTop = 0;
 }
 function hideStudy() {
@@ -207,7 +210,7 @@ function closeStudy() {
 }
 function step(direction) {
   const index = (browse.indexOf(current) + direction + browse.length) % browse.length;
-  history.replaceState(history.state, '', '#' + browse[index].id);
+  history.replaceState({ fromIndex: history.state?.fromIndex }, '', '#' + browse[index].id);
   openStudy(browse[index]);
 }
 
@@ -215,7 +218,7 @@ for (const link of many('a[href$="-detail"]')) {
   link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
-    history.pushState({ fromIndex: true }, '', link.hash);
+    history.pushState({ fromIndex: true, part: link.dataset.part }, '', link.hash);
     route();
   });
 }
