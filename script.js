@@ -34,17 +34,6 @@ document.addEventListener('keydown', event => {
   }
 });
 
-// Keep the selected aircraft view until the visitor changes it.
-for (const button of many('.view-toggle button')) {
-  button.onclick = () => {
-    select(button);
-    const view = button.getAttribute('aria-controls');
-    for (const image of many('.airview img')) {
-      image.setAttribute('aria-hidden', String(image.id !== view));
-    }
-  };
-}
-
 // All three frame parts use the same orthographic camera as the two finished renders.
 let frameTimer;
 for (const button of many('.switch button')) {
@@ -66,6 +55,49 @@ for (const button of many('.switch button')) {
 
 // Suspend media outside the viewport without losing a visitor’s pause choice.
 const loops = new Map();
+// The cover shares the same visibility and reduced-motion rules as the videos.
+const aircraft = one('.airview');
+const views = many('.view-toggle button');
+const renders = many('img', aircraft);
+const playback = one('.view-playback');
+const viewDuration = 5000;
+let viewTimer;
+let currentView = 0;
+
+function showView(index) {
+  currentView = index;
+  select(views[index]);
+  for (const image of renders) {
+    image.setAttribute('aria-hidden', String(image.id !== views[index].getAttribute('aria-controls')));
+  }
+  slideshow.update();
+}
+
+const slideshow = {
+  visible: false,
+  paused: reduced.matches,
+  update() {
+    clearTimeout(viewTimer);
+    const label = this.paused ? 'Play aircraft slideshow' : 'Pause aircraft slideshow';
+    playback.title = label;
+    playback.setAttribute('aria-label', label);
+    one('use', playback).setAttribute('href', this.paused ? '#i-play' : '#i-pause');
+    if (!this.visible || this.paused || document.hidden || dialog.open) return;
+    if (!renders.every(image => image.complete && image.naturalWidth)) return;
+    viewTimer = setTimeout(() => showView((currentView + 1) % views.length), viewDuration);
+  }
+};
+for (const image of renders) image.addEventListener('load', () => slideshow.update());
+views.forEach((button, index) => {
+  button.onclick = () => showView(index);
+});
+playback.onclick = () => {
+  slideshow.paused = !slideshow.paused;
+  slideshow.update();
+};
+slideshow.update();
+loops.set(aircraft, slideshow);
+
 for (const button of many('.motion-btn')) {
   const media = one('video,[data-cycle]', button.parentElement);
   const movie = media.tagName === 'VIDEO';

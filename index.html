@@ -8,16 +8,16 @@
   <meta property="og:title" content="Zhang Haozhe — Mechanical Design Portfolio">
   <meta property="og:description" content="Seven projects in robotics, aerospace, equipment and mechanism design.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://josezhz.github.io/mechanical-design-portfolio/assets/x525-flight.png">
-  <meta property="og:image:alt" content="X-525 twin-engine aircraft in blue and white, seen from below">
+  <meta property="og:image" content="https://josezhz.github.io/mechanical-design-portfolio/assets/x525-gear-down.png">
+  <meta property="og:image:alt" content="X-525 twin-engine aircraft with its landing gear extended">
   <meta property="og:url" content="https://josezhz.github.io/mechanical-design-portfolio/">
   <link rel="canonical" href="https://josezhz.github.io/mechanical-design-portfolio/">
   <title>Zhang Haozhe — Mechanical Design Portfolio</title>
   <link rel="icon" href="assets/favicon.svg?v=7" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/x525-flight.png" as="image">
-  <link rel="stylesheet" href="styles.css?v=7">
-  <script defer src="script.js?v=7"></script>
+  <link rel="preload" href="assets/x525-gear-down.png" as="image">
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script defer src="script.js?v=8"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -57,17 +57,22 @@
         </div>
         <figure class="showcase">
           <a class="airview" href="#aircraft-detail" aria-label="Explore the X-525 aircraft project">
-            <img id="flight" src="assets/x525-flight.png" width="1920" height="823" fetchpriority="high" alt="X-525 in flight, seen from below with both engines in view">
-            <img id="gear-down" src="assets/x525-gear-down.png" width="1920" height="823" fetchpriority="low" alt="X-525 in profile with its landing gear extended" aria-hidden="true">
+            <img id="gear-down" src="assets/x525-gear-down.png" width="1920" height="823" fetchpriority="high" alt="X-525 in profile with its landing gear extended">
+            <img id="flight" src="assets/x525-flight.png" width="1920" height="823" alt="X-525 in flight, seen from below with both engines in view" aria-hidden="true">
           </a>
           <figcaption>
             <a class="feature-name" href="#aircraft-detail">
               <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2q1.5 0 1.5 3v4l8 5v1.7l-8-2.3v5.1l2.5 2v1L12 21l-4 .5v-1l2.5-2v-5.1l-8 2.3V14l8-5V5Q10.5 2 12 2Z"/></svg>
               X-525 aircraft <span>View project</span>
             </a>
-            <div class="view-toggle js" role="group" aria-label="X-525 view">
-              <button type="button" aria-pressed="true" aria-controls="flight">In flight</button>
-              <button type="button" aria-pressed="false" aria-controls="gear-down">Gear down</button>
+            <div class="view-controls js">
+              <div class="view-toggle" role="group" aria-label="X-525 view">
+                <button type="button" aria-pressed="true" aria-controls="gear-down">Gear down</button>
+                <button type="button" aria-pressed="false" aria-controls="flight">In flight</button>
+              </div>
+              <button type="button" class="view-playback" aria-label="Pause aircraft slideshow">
+                <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
+              </button>
             </div>
           </figcaption>
         </figure>
@@ -97,11 +102,11 @@
       </div>
       <div class="collection">
         <article class="project eic" id="eic" data-kind="Robotics">
-          <div class="cover"><span class="shot"><img src="assets/eic.png" alt="Quadrotor with four arched propeller guards, yellow propellers and an upright blue camera case" loading="lazy"></span></div>
+          <div class="cover"><span class="shot"><img src="assets/eic.png" alt="AgriFly drone with four arched propeller guards, yellow propellers and an upright blue camera case" loading="lazy"></span></div>
           <div class="summary">
             <span class="kind">Robotics</span>
-            <h3><a href="#eic-detail">EIC quadrotor</a></h3>
-            <p>Propeller guards and a camera mount</p>
+            <h3><a href="#eic-detail">AgriFly</a></h3>
+            <p>Drone-based solution for vertical farm monitoring</p>
           </div>
           <span aria-hidden="true" class="open"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
         </article>
@@ -124,11 +129,14 @@
           <span aria-hidden="true" class="open"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
         </article>
         <article class="project mk4s" id="mk4s" data-kind="Equipment">
-          <div class="cover"><span class="shot"><img src="assets/mk4s-build.jpg" alt="Completed MK4S enclosure in the workshop" loading="lazy"></span></div>
+          <div class="cover">
+            <span class="shot model"><img src="assets/mk4s.png" alt="CAD model of the DIY enclosure for the Prusa MK4S" loading="lazy"></span>
+            <span class="shot build"><img src="assets/mk4s-build.jpg" alt="The completed enclosure with the printer inside" loading="lazy"></span>
+          </div>
           <div class="summary">
             <span class="kind">Equipment</span>
-            <h3><a href="#mk4s-detail">MK4S enclosure</a></h3>
-            <p>Printer enclosure, from CAD to build</p>
+            <h3><a href="#mk4s-detail">DIY 3D printer enclosure</a></h3>
+            <p>A clear, double-door enclosure for the Prusa MK4S</p>
           </div>
           <span aria-hidden="true" class="open"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
         </article>
@@ -136,8 +144,8 @@
           <div class="cover"><span class="shot"><img src="assets/n2.png" alt="Ten rollers across an extrusion frame with gusseted legs and four levelling feet" loading="lazy"></span></div>
           <div class="summary">
             <span class="kind">Equipment</span>
-            <h3><a href="#n2-detail">N2 roller conveyor</a></h3>
-            <p>One-metre conveyor and support frame</p>
+            <h3><a href="#n2-detail">Gravity roller conveyor</a></h3>
+            <p>Ten rollers on a one-metre frame</p>
           </div>
           <span aria-hidden="true" class="open"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
         </article>
@@ -221,16 +229,16 @@
   <div id="library" class="wrap">
     <article class="study" id="eic-detail">
       <header>
-        <p class="eyebrow">UAVionics / EIC</p>
-        <h2 id="eic-title">EIC drone assembly</h2>
-        <p class="lead">Four curved guards wrap around the propeller tips. At the centre of the airframe, an upright case holds the ESP32-S3-EYE camera module.</p>
+        <p class="eyebrow">UAVionics / Vertical farm monitoring</p>
+        <h2 id="eic-title">AgriFly</h2>
+        <p class="lead">AgriFly is a drone designed to monitor crops on stacked shelves in vertical farms. A forward-facing ESP32-S3-EYE camera gives a view along each row, and curved guards shield the propeller tips near the racks.</p>
       </header>
       <div class="gallery">
         <figure>
-          <div class="plate"><span class="shot"><img src="assets/eic.png" alt="Quadrotor with four arched propeller guards, yellow propellers and an upright blue camera case" loading="lazy"></span>
-            <a href="assets/eic.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Quadrotor in a new tab</span></a>
+          <div class="plate"><span class="shot"><img src="assets/eic.png" alt="AgriFly drone with four arched propeller guards, yellow propellers and an upright blue camera case" loading="lazy"></span>
+            <a href="assets/eic.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open AgriFly in a new tab</span></a>
           </div>
-          <figcaption class="no-js">Quadrotor</figcaption>
+          <figcaption class="no-js">AgriFly</figcaption>
         </figure>
       </div>
       <div class="notes">
@@ -377,8 +385,8 @@
     </article>
     <article class="study" id="mk4s-detail">
       <header>
-        <p class="eyebrow">GEVSS / MK4S enclosure</p>
-        <h2 id="mk4s-title">MK4S enclosure</h2>
+        <p class="eyebrow">GEVSS / Prusa MK4S</p>
+        <h2 id="mk4s-title">DIY 3D printer enclosure</h2>
         <p class="lead">A pair of clear doors opens from the centre of the enclosure, giving access to the Prusa MK4S print bed. Transparent sides keep the nozzle and the filament path in view.</p>
       </header>
       <div class="gallery">
@@ -411,9 +419,9 @@
     </article>
     <article class="study" id="n2-detail">
       <header>
-        <p class="eyebrow">GEVSS / N2 conveyor</p>
-        <h2 id="n2-title">N2 roller conveyor</h2>
-        <p class="lead">Ten parallel rollers span a pair of side rails over a one-metre section. A separate support frame carries the roller bed and leaves the space underneath open for the drive hardware.</p>
+        <p class="eyebrow">GEVSS / Material handling</p>
+        <h2 id="n2-title">Gravity roller conveyor</h2>
+        <p class="lead">Ten parallel rollers span the two side rails of this one-metre conveyor. A slight incline lets gravity move items along the roller bed.</p>
       </header>
       <div class="gallery">
         <figure>
@@ -424,12 +432,8 @@
         </figure>
       </div>
       <div class="notes">
-        <section><h3>Roller bed</h3><p>The repeated mounting positions along both rails hold the roller axes parallel. The assembly includes an Interroll EC5000 drive roller and MultiControl unit.</p></section>
+        <section><h3>Roller bed</h3><p>Matching holes in the two side rails set the spacing between rollers and keep their axes parallel.</p></section>
         <section><h3>Support frame</h3><p>Four legs carry the bed down to individual feet. Lower crossmembers tie the legs together and triangular gussets brace the upper corners.</p></section>
-      </div>
-      <div class="parts">
-        <figure><img src="assets/n2-roller.png" alt="EC5000 roller detail" loading="lazy"><figcaption>EC5000 roller</figcaption></figure>
-        <figure><img src="assets/n2-control.png" alt="Interroll MultiControl detail" loading="lazy"><figcaption>Interroll MultiControl</figcaption></figure>
       </div>
     </article>
     <article class="study" id="micro-drone-detail">

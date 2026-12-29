@@ -8,15 +8,15 @@ The site is plain HTML, CSS and JavaScript. Each study has a permanent link. All
 
 | Study | What to look for |
 | --- | --- |
-| [EIC drone assembly](https://josezhz.github.io/mechanical-design-portfolio/#eic-detail) | Four curved propeller guards and an ESP32-S3-EYE camera case on a quadrotor. |
+| [AgriFly](https://josezhz.github.io/mechanical-design-portfolio/#eic-detail) | Drone-based solution for vertical farm monitoring with a forward-facing camera and curved propeller guards. |
 | [X-525 aircraft](https://josezhz.github.io/mechanical-design-portfolio/#aircraft-detail) | Aircraft turntable, control surface animations, dimensioned drawing and [structural analysis report](assets/aircraft-design-report.pdf). |
 | [KEVIN 3.3.0 AUV](https://josezhz.github.io/mechanical-design-portfolio/#underwater-detail) | Zhang Haozhe designed the soft gripper and hydrophone unit. The team vehicle and external frame provide context for both subsystems. |
-| [MK4S enclosure](https://josezhz.github.io/mechanical-design-portfolio/#mk4s-detail) | Workshop photograph, CAD assembly, corner, hinge and extrusion details. |
-| [N2 roller conveyor](https://josezhz.github.io/mechanical-design-portfolio/#n2-detail) | One-metre conveyor, support frame and drive components. |
+| [DIY 3D printer enclosure](https://josezhz.github.io/mechanical-design-portfolio/#mk4s-detail) | Side-by-side CAD and workshop views of the Prusa MK4S enclosure with corner, hinge and extrusion details. |
+| [Gravity roller conveyor](https://josezhz.github.io/mechanical-design-portfolio/#n2-detail) | Ten rollers and a one-metre support frame. |
 | [Micro-drone prototypes](https://josezhz.github.io/mechanical-design-portfolio/#micro-drone-detail) | Annotated V1 and V2 hardware comparison. |
 | [Deployable solar array](https://josezhz.github.io/mechanical-design-portfolio/#solar-detail) | Repeating 1.5× unfold–fold GIF, drone integration, folded and deployed configurations and a video with playback controls. |
 
-The cover features the X-525 in flight and with its landing gear extended. These two original renders come from the closing and opening slides of *X-525 Bridging the Gap*. Select the aircraft to open the full study. The KEVIN gallery includes a separate team frame reference with assembled and exploded views. The repository contains presentation media only, with no editable CAD assemblies.
+The cover starts with the landing gear extended and alternates with the in-flight view every five seconds. Visitors can pause the slideshow or choose either view. These two original renders come from the opening and closing slides of *X-525 Bridging the Gap*. Select the aircraft to open the full study. The KEVIN gallery includes a separate team frame reference with assembled and exploded views. The repository contains presentation media only, with no editable CAD assemblies.
 
 ## Preview and maintain
 

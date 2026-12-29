@@ -65,17 +65,21 @@ h1 span,sup{color:var(--accent)}
 .airview{position:absolute;inset:5% -6% 17% -5%;display:block}
 .airview img{pointer-events:none;position:absolute;left:50%;top:50%;width:110%;height:auto;max-width:none;
   transform:translate(-52%,-50%) rotate(5deg);
-  filter:drop-shadow(4px 22px 14px #183f6829);transition:opacity .32s}
+  filter:drop-shadow(4px 22px 14px #183f6829);transition:opacity 1.05s ease-in-out}
 .airview #gear-down{width:128%;transform:translate(-50%,-47%) rotate(-3deg)}
 .airview [aria-hidden=true]{opacity:0}
-.showcase figcaption,.feature-name,.view-toggle{display:flex;align-items:center}
+.showcase figcaption,.feature-name,.view-controls,.view-toggle{display:flex;align-items:center}
 .showcase figcaption{position:absolute;bottom:9%;right:0;left:6%;justify-content:space-between;gap:1rem}
 .feature-name{font:620 1.16rem/1.2 var(--display);letter-spacing:-.02em;gap:10px}
 .feature-name .icon{stroke-width:1.55;color:var(--accent);transform:rotate(-42deg)}
 .feature-name span{margin-left:6px;border-left:1px solid #88a6bf;padding:2px 0 2px 16px;font:520 .88rem/1.25 Inter,Arial,sans-serif;letter-spacing:-.01em;color:#19486e}
 .feature-name:hover span{text-decoration:underline;text-underline-offset:4px}
+.view-controls{gap:8px;flex-shrink:0}
+.view-playback{display:grid;place-items:center;width:42px;height:42px;background:#ffffffb3;border:1px solid #a8c2d8;color:var(--accent);border-radius:50%;transition:background .2s}
+.view-playback:hover{background:white}
+.view-playback .icon{width:17px;height:17px}
 .view-toggle{background:#ffffffb3;border:1px solid #a8c2d8;border-radius:9px;padding:4px;gap:2px}
-.view-toggle button{font-size:.86rem;font-weight:550;letter-spacing:-.015em;line-height:1.25;padding:10px 16px;border-radius:5px;color:#234b6a}
+.view-toggle button{transition:background .35s,color .35s;font-size:.86rem;font-weight:550;letter-spacing:-.015em;line-height:1.25;padding:10px 16px;border-radius:5px;color:#234b6a}
 .view-toggle button[aria-pressed=true]{color:white}
 .showcase:has(.airview:hover) .feature-name span{text-decoration:underline;text-underline-offset:4px}
 
@@ -121,7 +125,12 @@ sup{font:500 .95rem/1 var(--mono);vertical-align:top;display:inline-block;margin
 .n2 .cover{background:#e6eef4}
 .eic .cover{background:linear-gradient(155deg,#eff7fd,#d8e8f6)}
 .eic .cover img{padding:6%}
-.mk4s .cover img{object-fit:cover;object-position:55% 27%}
+.mk4s .cover{grid-template-columns:1fr 1fr;background:white;gap:2px}
+.mk4s .model{background:linear-gradient(145deg,#f0f6fb,#d9e7f2)}
+.mk4s .model img{padding:7%;filter:drop-shadow(0 8px 6px #16375920)}
+.mk4s .build img{object-fit:cover;object-position:61% 30%;width:138%;height:138%;inset:-14% auto auto -32%}
+.list .mk4s .cover{gap:1px}
+.list .mk4s .model img{padding:4%}
 .micro-drone .cover{background:#e6eef4}
 .micro-drone .cover img{object-fit:contain;background:#f3f8fc}
 .aircraft .cover{background:#c6c6c6}
@@ -257,6 +266,9 @@ dialog::backdrop{background:rgba(10,15,21,.64);backdrop-filter:blur(5px)}
   .bar>.gh{padding-left:18px}
   .bio{font-size:1rem}
   .feature-name{gap:6px;font-size:1.06rem}
+  .showcase figcaption{left:1%;gap:7px}
+  .view-controls{gap:6px}
+  .view-playback{width:38px;height:38px}
   .view-toggle button{font-size:.82rem;padding:10px 11px}
   .airview{inset:6% -6% 18% -2%}
   .eyebrow{letter-spacing:.04em;gap:8px}
@@ -347,10 +359,15 @@ dialog::backdrop{background:rgba(10,15,21,.64);backdrop-filter:blur(5px)}
   .identity img{width:24px}
   .bar>.gh{font-size:.83rem;gap:5px}
 }
-@media(max-width:375px){
+@media(max-width:425px){
   .feature-name{font-size:.96rem}
   .feature-name .icon{display:none}
   .view-toggle button{padding-inline:9px}
+}
+@media(max-width:364px){
+  .showcase figcaption{flex-direction:column;gap:10px}
+  .feature-name .icon{display:block}
+  .feature-name span{display:inline}
 }
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}
