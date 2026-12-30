@@ -12,9 +12,13 @@ The site is plain HTML, CSS and JavaScript. Each study has a permanent link. All
 | [X-525 aircraft](https://josezhz.github.io/mechanical-design-portfolio/#aircraft-detail) | Aircraft turntable, control surface animations, dimensioned drawing and [structural analysis report](assets/aircraft-design-report.pdf). |
 | [KEVIN 3.3.0 AUV](https://josezhz.github.io/mechanical-design-portfolio/#underwater-detail) | Zhang Haozhe designed the soft gripper and hydrophone unit. [Explore the 24-part hydrophone case](https://josezhz.github.io/mechanical-design-portfolio/#hydrophone-case). The team vehicle and external frame provide context for both subsystems. |
 | [DIY 3D printer enclosure](https://josezhz.github.io/mechanical-design-portfolio/#mk4s-detail) | Side-by-side CAD and workshop views of the Prusa MK4S enclosure with corner, hinge and extrusion details. |
-| [Gravity roller conveyor](https://josezhz.github.io/mechanical-design-portfolio/#n2-detail) | Ten rollers and a one-metre support frame. |
+| [Gravity roller conveyor](https://josezhz.github.io/mechanical-design-portfolio/#n2-detail) | Ten rollers on a one-metre support frame, a roller and shaft detail, and a separate controller study. |
 | [Micro-drone prototypes](https://josezhz.github.io/mechanical-design-portfolio/#micro-drone-detail) | Annotated V1 and V2 hardware comparison. |
 | [SolarFly v2](https://josezhz.github.io/mechanical-design-portfolio/#solar-detail) | [Watch the complete quadrotor](https://josezhz.github.io/mechanical-design-portfolio/#solar-motion) as its 30 panels unfold and fold. Inspect the folded and deployed configurations, [auxetic linkage](https://josezhz.github.io/mechanical-design-portfolio/#solar-linkage), airframe and avionics. |
+
+AgriFly, the MK4S enclosure and the conveyor have 11 studio renders at 2520 × 1680. Select an assembly or component to open the full-size image. The [before-and-after comparisons](Comparisons/) pair each new render with its previous view. Some camera angles differ.
+
+The Blender models for these three studies use Fusion geometry, component dimensions and photographs. Reconstructed details include small fittings, propeller surfaces, enclosure hardware and controller markings.
 
 The [SolarFly video](assets/solar-panel-unit.mp4) and [looping GIF](assets/solar-unfold-fold.gif) show the same 2.83-second cycle from a fixed camera. The 1080p video runs at 24 fps. Select half speed or pause and use the slider’s arrow keys to step through individual frames.
 
@@ -24,7 +28,7 @@ The cover starts with the landing gear extended and alternates with the in-fligh
 
 ## Preview and maintain
 
-Open `index.html` after extracting the ZIP. For a local web preview, run `python -m http.server 8000 --bind 127.0.0.1` in this folder and visit [localhost](http://127.0.0.1:8000/).
+For a local preview of the repository, run `python -m http.server 8000 --bind 127.0.0.1` in this folder and visit [localhost](http://127.0.0.1:8000/).
 
 - Edit the project index and corresponding study together in `index.html`. Keep them in the same order and preserve the existing fragment IDs for shared links.
 - `styles.css` contains the responsive layout, aircraft views and frame positions. The five frame images share a single orthographic camera.
