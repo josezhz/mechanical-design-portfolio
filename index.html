@@ -16,8 +16,8 @@
   <link rel="icon" href="assets/favicon.svg?v=7" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/x525-gear-down.png" as="image">
-  <link rel="stylesheet" href="styles.css?v=11">
-  <script defer src="script.js?v=9"></script>
+  <link rel="stylesheet" href="styles.css?v=12">
+  <script defer src="script.js?v=10"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -177,8 +177,8 @@
         </article>
         <article class="project solar" id="solar" data-kind="Mechanisms">
           <div class="cover">
-            <span class="panels"><img loading="lazy" data-cycle="assets/solar-unfold-fold.gif" src="assets/solar-unfold-fold.gif" alt="SolarFly&#8217;s kirigami-inspired array unfolding and folding on a loop"></span>
-            <span class="shot folded"><img width="2597" height="1425" src="assets/solar-folded.png" alt="Blue solar panels folded in alternating directions on top of a quadrotor platform" loading="eager"></span>
+            <span class="panels"><img loading="lazy" width="960" height="540" data-cycle="assets/solar-unfold-fold.gif" src="assets/solar-loop-poster.png" alt="The SolarFly v2 quadrotor on its landing gear as the 30-panel array unfolds and folds"></span>
+            <span class="shot"><img width="1920" height="1231" src="assets/solar-linkage.png" alt="The pivot bridge and folding links above the SolarFly frame" loading="lazy"></span>
             <button class="motion-btn js" data-motion="SolarFly deployment" aria-label="Pause SolarFly deployment"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
             <img class="cad-logo" src="assets/solidworks.png" width="96" height="96" alt="Modelled in SOLIDWORKS" title="SOLIDWORKS">
           </div>
@@ -495,40 +495,67 @@
     </article>
     <article class="study" id="solar-detail">
       <header>
-        <p class="eyebrow">Kinematics / Drone integration</p>
+        <p class="eyebrow">Kinematics / SolarFly v2</p>
         <h2 id="solar-title">SolarFly</h2>
-        <p class="lead">SolarFly is a Kirigami-inspired deployable solar array for a quadrotor. A repeating pattern of hinges lets the panels spread out above the drone. As the linkage retracts, adjacent panels fold towards each other until they stand nearly upright.</p>
+        <p class="lead">SolarFly carries 30 hinged solar panels above a quadrotor. The array spreads out over the airframe, then folds back into alternating rows. <span class="js">Pause the cycle and drag the slider to inspect how the linkage moves.</span></p>
       </header>
       <div class="gallery">
-        <figure>
-          <div class="plate"><video controls muted loop playsinline preload="none" aria-label="Hinged array expanding and collapsing at 1.5 times speed" poster="assets/solar-loop-poster.png" src="assets/solar-panel-unit.mp4"></video>
-            <a href="assets/solar-panel-unit.mp4" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Motion study in a new tab</span></a>
+        <figure id="solar-motion">
+          <div class="plate"><video controls muted loop playsinline preload="none" width="1920" height="1080" data-fps="24" aria-label="Full view of SolarFly v2 as the solar array opens and folds above the stationary frame" poster="assets/solar-video-preview.png" src="assets/solar-panel-unit.mp4"></video>
+            <a href="assets/solar-panel-unit.mp4" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open the SolarFly v2 deployment video in a new tab</span></a>
           </div>
-          <figcaption class="no-js">Motion study</figcaption>
+          <div class="solar-controls js" role="group" aria-label="SolarFly video controls">
+            <button type="button" class="solar-play" aria-label="Play folding cycle"><svg aria-hidden="true" class="icon"><use href="#i-play"/></svg></button>
+            <input type="range" min="0" step="1" value="0" disabled aria-label="Folding cycle frame">
+            <span class="solar-time" aria-hidden="true"></span>
+            <button type="button" class="solar-rate" aria-label="Half speed" aria-pressed="false" title="Switch to half speed">1×</button>
+          </div>
+          <figcaption class="no-js">SolarFly v2 unfolding and folding on its landing gear</figcaption>
         </figure>
-        <figure>
-          <div class="plate"><span class="shot folded"><img width="2597" height="1425" src="assets/solar-folded.png" alt="Blue solar panels folded in alternating directions on top of a quadrotor platform" loading="lazy"></span>
+        <figure id="solar-folded">
+          <div class="plate"><span class="shot"><img width="1920" height="1289" src="assets/solar-folded.png" alt="Blue solar panels folded in alternating directions on top of a quadrotor platform" loading="lazy"></span>
             <a href="assets/solar-folded.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Folded in a new tab</span></a>
           </div>
           <figcaption class="no-js">Folded</figcaption>
         </figure>
-        <figure>
-          <div class="plate"><span class="shot expanded"><img width="2597" height="1425" src="assets/solar-expanded.png" alt="Deployed blue panels above the drone" loading="lazy"></span>
+        <figure id="solar-deployed">
+          <div class="plate"><span class="shot"><img width="1920" height="1171" src="assets/solar-expanded.png" alt="Deployed blue panels above the drone" loading="lazy"></span>
             <a href="assets/solar-expanded.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Deployed in a new tab</span></a>
           </div>
           <figcaption class="no-js">Deployed</figcaption>
         </figure>
-        <div class="choices js" role="group" aria-label="Project media">
-          <button type="button" aria-pressed="true">Motion study</button>
+        <figure id="solar-linkage">
+          <div class="plate"><span class="shot"><img src="assets/solar-linkage.png" alt="Cutouts in the folding links and recessed pivots at the bridge, shown with the panels hidden" loading="lazy"></span>
+            <a href="assets/solar-linkage.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Auxetic linkage in a new tab</span></a>
+          </div>
+          <figcaption class="no-js">Auxetic linkage</figcaption>
+        </figure>
+        <figure id="solar-frame">
+          <div class="plate"><span class="shot"><img src="assets/solar-frame.png" alt="Four legs and trussed arms around the service deck" loading="lazy"></span>
+            <a href="assets/solar-frame.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Airframe in a new tab</span></a>
+          </div>
+          <figcaption class="no-js">Airframe</figcaption>
+        </figure>
+        <figure id="solar-avionics">
+          <div class="plate"><span class="shot"><img src="assets/solar-avionics.png" alt="Opened electronics cassette with connectors, heat sink and board" loading="lazy"></span>
+            <a href="assets/solar-avionics.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Avionics in a new tab</span></a>
+          </div>
+          <figcaption class="no-js">Avionics</figcaption>
+        </figure>
+        <div class="choices js" role="group" aria-label="SolarFly views">
+          <button type="button" aria-pressed="true">Folding cycle</button>
           <button type="button" aria-pressed="false">Folded</button>
           <button type="button" aria-pressed="false">Deployed</button>
+          <button type="button" aria-pressed="false">Auxetic linkage</button>
+          <button type="button" aria-pressed="false">Airframe</button>
+          <button type="button" aria-pressed="false">Avionics</button>
         </div>
       </div>
       <div class="notes">
-        <section><h3>Linked motion</h3><p>The support rods join at the corners of the panel units. As each row opens, the distance between neighbouring rows changes too.</p></section>
-        <section><h3>On the airframe</h3><p>Folding the panels exposes the supporting members and the rotors below. The two configurations show the trade-off between the footprint of the array and its height above the drone.</p></section>
+        <section><h3>Linked motion</h3><p>As the pivoting links open, the distance between neighbouring rows increases. The linkage view hides all 30 panels to show the crossing arms and their connection to the centre bridge.</p></section>
+        <section><h3>On the airframe</h3><p>Rounded openings continue from the frame into the folding links. The bridge carries a pair of recessed pivots above the service deck, with the electronics cassette accessible from below.</p></section>
       </div>
-      <a href="assets/solar-unfold-fold.gif" target="_blank" rel="noopener" class="file">Open the 1.5× unfold–fold GIF</a>
+      <a href="assets/solar-unfold-fold.gif" target="_blank" rel="noopener" class="file">Open the SolarFly v2 unfold–fold GIF</a>
     </article>
   </div>
   <dialog aria-label="Project details">

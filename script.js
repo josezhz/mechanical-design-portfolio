@@ -101,6 +101,7 @@ loops.set(aircraft, slideshow);
 for (const button of many('.motion-btn')) {
   const media = one('video,[data-cycle]', button.parentElement);
   const movie = media.tagName === 'VIDEO';
+  const poster = media.getAttribute('src');
   if (movie) {
     media.autoplay = false;
     media.muted = true;
@@ -120,7 +121,7 @@ for (const button of many('.motion-btn')) {
         }
       });
     } else {
-      const url = running ? media.dataset.cycle : 'assets/solar-loop-poster.png';
+      const url = running ? media.dataset.cycle : poster;
       if (media.getAttribute('src') !== url) media.src = url;
     }
   };
@@ -168,6 +169,65 @@ for (const button of layouts) {
   };
 }
 
+// Place controls below the footage so they never cover SolarFly's landing gear.
+function setupSolarPlayer(figure) {
+  const video = one('video', figure);
+  const play = one('.solar-play', figure);
+  const seek = one('input', figure);
+  const clock = one('.solar-time', figure);
+  const rate = one('.solar-rate', figure);
+  const fps = Number(video.dataset.fps);
+  let tick;
+
+  function syncPosition() {
+    if (seek.disabled) return;
+    const frame = Math.min(Number(seek.max), Math.floor(video.currentTime * fps));
+    seek.value = frame;
+    seek.setAttribute('aria-valuetext', 'Frame ' + (frame + 1) + ' of ' + (Number(seek.max) + 1));
+    clock.textContent = video.currentTime.toFixed(2) + ' / ' + video.duration.toFixed(2) + ' s';
+  }
+  function track() {
+    syncPosition();
+    if (!video.paused && !video.ended) tick = requestAnimationFrame(track);
+  }
+  function syncPlaybackButton() {
+    play.title = video.paused ? 'Play' : 'Pause';
+    play.setAttribute('aria-label', play.title + ' folding cycle');
+    one('use', play).setAttribute('href', video.paused ? '#i-play' : '#i-pause');
+    cancelAnimationFrame(tick);
+    track();
+  }
+  function toggle() {
+    if (video.paused) video.play().catch(syncPlaybackButton);
+    else video.pause();
+  }
+  video.addEventListener('loadedmetadata', () => {
+    seek.max = Math.round(video.duration * fps) - 1;
+    seek.disabled = false;
+    syncPosition();
+  });
+  video.addEventListener('play', syncPlaybackButton);
+  video.addEventListener('pause', syncPlaybackButton);
+  video.addEventListener('seeked', syncPosition);
+  play.onclick = video.onclick = toggle;
+  seek.oninput = () => {
+    video.pause();
+    // Seek just inside the selected frame to avoid rounding to the previous one.
+    video.currentTime = (seek.valueAsNumber + 0.01) / fps;
+    syncPosition();
+  };
+  rate.onclick = () => {
+    const half = video.playbackRate === 1;
+    video.playbackRate = half ? 0.5 : 1;
+    rate.setAttribute('aria-pressed', String(half));
+    rate.textContent = half ? '0.5×' : '1×';
+    rate.title = half ? 'Switch to normal speed' : 'Switch to half speed';
+  };
+  video.controls = false;
+  syncPlaybackButton();
+}
+setupSolarPlayer(one('#solar-motion'));
+
 function displayMedia(study, index) {
   const buttons = many('.choices button', study);
   if (buttons[index]) select(buttons[index]);
@@ -178,8 +238,9 @@ function displayMedia(study, index) {
     }
     const video = one('video', figure);
     if (!video) return;
+    if (!figure.hidden && video.dataset.fps) video.preload = 'metadata';
     if (figure.hidden || reduced.matches) video.pause();
-    else video.play().catch(() => {}); // Native controls remain available.
+    else video.play().catch(() => {}); // Visitors can still start playback manually.
   });
 }
 for (const study of studies) {
@@ -301,7 +362,7 @@ dialog.addEventListener('click', event => {
       event.clientY < box.top || event.clientY > box.bottom) closeStudy();
 });
 dialog.addEventListener('keydown', event => {
-  if (event.target.closest('video') || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.target.closest('video,.solar-controls') || event.altKey || event.ctrlKey || event.metaKey) return;
   const delta = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
   if (!delta) return;
   event.preventDefault();
