@@ -373,7 +373,7 @@ dialog.addEventListener('click', event => {
       event.clientY < box.top || event.clientY > box.bottom) closeStudy();
 });
 dialog.addEventListener('keydown', event => {
-  if (event.target.closest('video,.solar-controls') || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.target.closest('video,.solar-controls,.fan-comparison') || event.altKey || event.ctrlKey || event.metaKey) return;
   const delta = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
   if (!delta) return;
   event.preventDefault();

@@ -20,7 +20,9 @@ AgriFly, the MK4S enclosure and the conveyor have 11 studio renders at 2520 × 1
 
 The Blender models for these three studies use Fusion geometry, component dimensions and photographs. Reconstructed details include small fittings, propeller surfaces, enclosure hardware and controller markings.
 
-The X-525 airflow study uses a separate reconstruction from the aircraft drawings. ANSYS Fluent solved steady, inviscid flow at 60 m/s and zero angle of attack on a 460,007-cell half model. The [streamline animation](assets/x525-streamlines.mp4) traces the steady velocity field in slow motion. The [surface contours](assets/x525-pressure.webp) and [nacelle section](assets/x525-nacelle.webp) show static pressure relative to the outlet. The open ducts have no fan or thrust model. The results illustrate flow patterns and exclude skin friction.
+The X-525 airflow study compares [unpowered](assets/x525-speed-off.webp) and [powered](assets/x525-speed-on.webp) nacelles on the same 553,721-cell half model. At 60 m/s and zero angle of attack, a uniform 3.0 kPa pressure rise across each actuator disk raised mean axial speed at the disk from 45.2 to 80.2 m/s. The two engines share the same setting by symmetry. The assumed pressure rise illustrates the effect of a fan. The steady, inviscid model omits blade rotation, combustion and skin friction and cannot establish engine performance or total drag.
+
+ANSYS Fluent 2026 R1 Student rendered the [streamlines](assets/x525-streamlines.webp), [surface pressure](assets/x525-pressure.webp), [nacelle pressure section](assets/x525-nacelle.webp) and speed comparison. The [six-second camera sweep](assets/x525-streamlines.mp4) shows the steady solution from below and above. The web images preserve the original Fluent scales and labels. The geometry is a separate reconstruction from the aircraft drawings.
 
 The [SolarFly video](assets/solar-panel-unit.mp4) and [looping GIF](assets/solar-unfold-fold.gif) show the same 2.83-second cycle from a fixed camera. The 1080p video runs at 24 fps. Select half speed or pause and use the slider’s arrow keys to step through individual frames.
 

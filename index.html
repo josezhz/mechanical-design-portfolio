@@ -16,8 +16,8 @@
   <link rel="icon" href="assets/favicon.svg?v=7" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/x525-gear-down.png" as="image">
-  <link rel="stylesheet" href="styles.css?v=15">
-  <script defer src="script.js?v=12"></script>
+  <link rel="stylesheet" href="styles.css?v=16">
+  <script defer src="script.js?v=13"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -340,30 +340,48 @@
       <a href="assets/aircraft-design-report.pdf" target="_blank" rel="noopener" class="report"><svg class="icon" aria-hidden="true"><use href="#i-pdf"/></svg>Design report <span>PDF</span></a>
       <section class="airflow" id="x525-cfd" tabindex="-1" aria-labelledby="airflow-title">
         <p class="eyebrow">ANSYS Fluent / External flow</p>
-        <h3 id="airflow-title">Airflow around the X-525</h3>
-        <p>With a 60 m/s free stream at zero angle of attack, air slows at the nose and speeds up over the wing. Colour shows air speed along each streamline. The markers trace the steady flow in slow motion.</p>
+        <h3 id="airflow-title">Airflow through the X-525’s engines</h3>
+        <p>I compared two runs at 60 m/s and zero angle of attack. To model the fans, I assumed a pressure rise of 3.0 kPa across an actuator disk in each nacelle. The orange and red streamlines show the faster air leaving both engines.</p>
         <div class="clip">
-          <video controls muted loop playsinline preload="none" aria-label="Streamlines coloured by air speed around the X-525, with markers travelling from nose to tail" poster="assets/x525-streamlines.webp" src="assets/x525-streamlines.mp4"></video>
+          <video controls muted loop playsinline preload="none" aria-label="Fluent streamlines coloured by air speed around the X-525 with both actuator disks on" poster="assets/x525-streamlines.webp?v=2" src="assets/x525-streamlines.mp4?v=2"></video>
           <button class="motion-btn js" data-motion="airflow animation" aria-label="Pause airflow animation"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
-          <a class="full" href="assets/x525-streamlines.mp4" target="_blank" rel="noopener" aria-label="Open the streamline animation in a new tab"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a>
+          <a class="full" href="assets/x525-streamlines.mp4?v=2" target="_blank" rel="noopener" aria-label="Open the streamline animation in a new tab"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a>
         </div>
+        <p class="flow-caption">Colour shows air speed as the camera moves around the steady flow field. <a href="assets/x525-streamlines.webp?v=2" target="_blank" rel="noopener">Full-size Fluent plot</a></p>
         <div class="notes pressure-views">
           <figure>
-            <a class="part-link" href="assets/x525-pressure.webp" target="_blank" rel="noopener">
-              <img src="assets/x525-pressure.webp" width="2560" height="1440" loading="lazy" alt="Surface pressure contours on the X-525 with higher pressure in red at the nose and lower pressure in blue across the upper wing">
+            <a class="part-link" href="assets/x525-pressure.webp?v=2" target="_blank" rel="noopener">
+              <img src="assets/x525-pressure.webp?v=2" width="2560" height="1440" loading="lazy" alt="Fluent static pressure contours on the X-525 with high pressure at the nose and lower pressure across the upper wing">
               <svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>
             </a>
             <figcaption><strong>Surface pressure</strong>Pressure at the nose reaches about 2.0 kPa above the outlet pressure. Across most of the upper wing, it falls below that reference.</figcaption>
           </figure>
           <figure>
-            <a class="part-link" href="assets/x525-nacelle.webp" target="_blank" rel="noopener">
-              <img src="assets/x525-nacelle.webp" width="2560" height="1440" loading="lazy" alt="Pressure contours in a vertical section through the open engine nacelle, pylon and wing, 7.92 metres from the centreline">
+            <a class="part-link" href="assets/x525-nacelle.webp?v=2" target="_blank" rel="noopener">
+              <img src="assets/x525-nacelle.webp?v=2" width="2560" height="1440" loading="lazy" alt="Static pressure through the nacelle 7.92 m from the aircraft centreline, showing the pressure rise across the actuator disk">
               <svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>
             </a>
-            <figcaption><strong>Through the nacelle</strong>This section cuts through the engine centreline. Pressure drops sharply as air rounds the inlet lip. The duct is open, with no fan or thrust model.</figcaption>
+            <figcaption><strong>Through the nacelle</strong>Air flows from left to right. The abrupt change in static pressure inside the duct marks the disk, 1.15 m behind the inlet lip.</figcaption>
           </figure>
         </div>
-        <p class="note">The CFD model follows the aircraft drawings, with approximate airfoil and duct profiles. Fluent solved steady, inviscid flow on a 460,007-cell mesh covering half the aircraft. The views mirror the results across the centreline. This study excludes skin friction and cannot predict total drag.</p>
+        <h4>Air speed through the engine</h4>
+        <p>Switching on the fans raised the mean axial speed through each disk from <strong>45.2 to 80.2 m/s</strong>, a 77% increase. Both views use the same section and colour scale.</p>
+        <fieldset class="fan-comparison">
+          <legend class="sr">Compare air speed with the actuator disks off and on</legend>
+          <input class="sr" type="radio" id="fans-off" name="x525-fans">
+          <label for="fans-off">Disks off</label>
+          <input class="sr" type="radio" id="fans-on" name="x525-fans" checked>
+          <label for="fans-on">Disks on</label>
+          <a class="part-link unpowered" href="assets/x525-speed-off.webp" target="_blank" rel="noopener">
+            <img src="assets/x525-speed-off.webp" width="2560" height="1440" loading="lazy" alt="Fluent velocity magnitude through the passive duct with zero pressure rise">
+            <svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>
+          </a>
+          <a class="part-link powered" href="assets/x525-speed-on.webp" target="_blank" rel="noopener">
+            <img src="assets/x525-speed-on.webp" width="2560" height="1440" loading="lazy" alt="Fluent velocity magnitude with a 3.0 kPa pressure rise, showing accelerated flow leaving the duct">
+            <svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>
+          </a>
+        </fieldset>
+        <p class="note">The 553,721-cell mesh covers half the aircraft. Symmetry represents the second engine at the same setting. Both steady, inviscid runs use approximate airfoil and duct profiles. The disks omit blade rotation and combustion. The assumed fan setting and absence of skin friction limit this study to flow visualisation.</p>
       </section>
     </article>
     <article class="study" id="underwater-detail">
