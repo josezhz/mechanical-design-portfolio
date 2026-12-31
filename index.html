@@ -16,8 +16,9 @@
   <link rel="icon" href="assets/favicon.svg?v=7" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/x525-gear-down.png" as="image">
-  <link rel="stylesheet" href="styles.css?v=17">
-  <script defer src="script.js?v=14"></script>
+  <link rel="stylesheet" href="styles.css?v=18">
+  <script defer src="script.js?v=15"></script>
+  <script defer src="cad.js?v=1"></script>
   <script defer src="airflow.js?v=1"></script>
 </head>
 <body id="top">
@@ -265,7 +266,7 @@
       </header>
       <div class="gallery">
         <figure>
-          <div class="plate"><span class="shot"><img src="assets/eic.png" alt="AgriFly drone with four arched propeller guards, yellow propellers and an upright blue camera case" loading="lazy"></span>
+          <div class="plate" data-cad="eic"><span class="shot"><img src="assets/eic.png" alt="AgriFly drone with four arched propeller guards, yellow propellers and an upright blue camera case" loading="lazy"></span>
             <a href="assets/eic.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open AgriFly in a new tab</span></a>
           </div>
           <figcaption class="no-js">AgriFly</figcaption>
@@ -276,9 +277,9 @@
         <section><h3>On the centre plate</h3><p>The camera sits upright between the two forward rotors. Its two-piece case gives the board a mounting surface on the GEPRC MK4 five-inch frame.</p></section>
       </div>
       <div class="parts">
-        <figure><a class="part-link" href="assets/eic-guard.png" target="_blank" rel="noopener" aria-label="Open Propeller guard at full size"><img src="assets/eic-guard.png" alt="Propeller guard detail" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a><figcaption>Propeller guard</figcaption></figure>
-        <figure><a class="part-link" href="assets/eic-motor.png" target="_blank" rel="noopener" aria-label="Open Brushless motor at full size"><img src="assets/eic-motor.png" alt="Brushless motor detail" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a><figcaption>Brushless motor</figcaption></figure>
-        <figure><a class="part-link" href="assets/eic-module.png" target="_blank" rel="noopener" aria-label="Open ESP32-S3-EYE case at full size"><img src="assets/eic-module.png" alt="ESP32-S3-EYE case detail" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a><figcaption>ESP32-S3-EYE case</figcaption></figure>
+        <figure data-cad="eic-guard"><a class="part-link" href="assets/eic-guard.png" target="_blank" rel="noopener" aria-label="Open Propeller guard at full size"><img src="assets/eic-guard.png" alt="Propeller guard detail" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a><figcaption>Propeller guard</figcaption></figure>
+        <figure data-cad="eic-motor"><a class="part-link" href="assets/eic-motor.png" target="_blank" rel="noopener" aria-label="Open Brushless motor at full size"><img src="assets/eic-motor.png" alt="Brushless motor detail" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a><figcaption>Brushless motor</figcaption></figure>
+        <figure data-cad="eic-module"><a class="part-link" href="assets/eic-module.png" target="_blank" rel="noopener" aria-label="Open ESP32-S3-EYE case at full size"><img src="assets/eic-module.png" alt="ESP32-S3-EYE case detail" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a><figcaption>ESP32-S3-EYE case</figcaption></figure>
       </div>
     </article>
     <article class="study" id="aircraft-detail">
@@ -291,6 +292,12 @@
         <p class="lead">I modelled the X-525 in Fusion and checked the wing and fuselage under load in ANSYS Mechanical APDL. A separate Fluent study shows how air flows around the aircraft.</p>
       </header>
       <div class="gallery">
+        <figure>
+          <div class="plate" data-cad="x525"><span class="shot"><img src="assets/x525-flight.png" alt="X-525 aircraft with its landing gear retracted" loading="lazy"></span>
+            <a href="assets/x525-flight.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open the original Fusion render</span></a>
+          </div>
+          <figcaption class="no-js">Airframe</figcaption>
+        </figure>
         <figure>
           <div class="plate"><video controls muted loop playsinline preload="none" aria-label="X-525 twin-engine aircraft rotating with its landing gear extended" poster="assets/aircraft-preview.png" src="assets/x-525.mp4"></video>
             <a href="assets/x-525.mp4" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Turntable in a new tab</span></a>
@@ -328,7 +335,8 @@
           <figcaption class="no-js">Aileron</figcaption>
         </figure>
         <div class="choices js" role="group" aria-label="Project media">
-          <button type="button" aria-pressed="true">Turntable</button>
+          <button type="button" aria-pressed="true">Airframe</button>
+          <button type="button" aria-pressed="false">Turntable</button>
           <button type="button" aria-pressed="false">Drawing</button>
           <button type="button" aria-pressed="false">Rudder</button>
           <button type="button" aria-pressed="false">Flap</button>
@@ -418,25 +426,25 @@
       </header>
       <div class="gallery">
         <figure>
-          <div class="plate"><span class="shot studio"><img width="2000" height="1440" src="assets/kevin-bow.webp" alt="Three-quarter render of the team&#8217;s KEVIN 3.3.0 AUV with its soft gripper extended" loading="lazy"></span>
+          <div class="plate" data-cad="kevin-bow"><span class="shot studio"><img width="2000" height="1440" src="assets/kevin-bow.webp" alt="Three-quarter render of the team&#8217;s KEVIN 3.3.0 AUV with its soft gripper extended" loading="lazy"></span>
             <a href="assets/kevin-bow.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Vehicle in a new tab</span></a>
           </div>
           <figcaption class="no-js">Vehicle</figcaption>
         </figure>
         <figure>
-          <div class="plate"><span class="shot studio gripper"><img width="2000" height="1440" src="assets/kevin-gripper.webp" alt="Pair of open lattice jaws at the end of a cylindrical gripper" loading="lazy"></span>
+          <div class="plate" data-cad="kevin-gripper"><span class="shot studio gripper"><img width="2000" height="1440" src="assets/kevin-gripper.webp" alt="Pair of open lattice jaws at the end of a cylindrical gripper" loading="lazy"></span>
             <a href="assets/kevin-gripper.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Soft gripper in a new tab</span></a>
           </div>
           <figcaption class="no-js">Soft gripper</figcaption>
         </figure>
         <figure>
-          <div class="plate"><span class="shot studio hydrophone"><img width="2000" height="1440" src="assets/kevin-hydrophone.webp" alt="Hydrophone cage alongside the clear electronics box" loading="lazy"></span>
+          <div class="plate" data-cad="kevin-hydrophone"><span class="shot studio hydrophone"><img width="2000" height="1440" src="assets/kevin-hydrophone.webp" alt="Hydrophone cage alongside the clear electronics box" loading="lazy"></span>
             <a href="assets/kevin-hydrophone.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Hydrophone unit in a new tab</span></a>
           </div>
           <figcaption class="no-js">Hydrophone unit</figcaption>
         </figure>
         <figure id="hydrophone-case">
-          <div class="plate">
+          <div class="plate" data-cad="kevin-case-exploded">
             <picture class="shot studio hydrophone">
               <source media="(max-width: 640px)" srcset="assets/kevin-case-exploded-mobile.webp" width="1920" height="2880">
               <img width="2880" height="1500" src="assets/kevin-case-exploded.webp" alt="Exploded hydrophone case. Under the lid, a tray holds the circuit board and 9 V battery above four module housings and their support. Five cable penetrators pass through the base and fasten with external nuts." loading="lazy">
@@ -446,19 +454,19 @@
           <figcaption class="no-js">Exploded case</figcaption>
         </figure>
         <figure>
-          <div class="plate"><span class="shot studio arm"><img width="2000" height="1440" src="assets/kevin-arm.webp" alt="Single-axis arm linkage and the gripper together" loading="lazy"></span>
+          <div class="plate" data-cad="kevin-arm"><span class="shot studio arm"><img width="2000" height="1440" src="assets/kevin-arm.webp" alt="Single-axis arm linkage and the gripper together" loading="lazy"></span>
             <a href="assets/kevin-arm.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Arm linkage in a new tab</span></a>
           </div>
           <figcaption class="no-js">Arm linkage</figcaption>
         </figure>
         <figure>
-          <div class="plate"><span class="shot studio"><img width="2000" height="1440" src="assets/kevin-keel.webp" alt="Low-angle view of KEVIN showing the soft gripper, hydrophone unit and underbody mounts" loading="lazy"></span>
+          <div class="plate" data-cad="kevin-keel"><span class="shot studio"><img width="2000" height="1440" src="assets/kevin-keel.webp" alt="Low-angle view of KEVIN showing the soft gripper, hydrophone unit and underbody mounts" loading="lazy"></span>
             <a href="assets/kevin-keel.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Underside in a new tab</span></a>
           </div>
           <figcaption class="no-js">Underside</figcaption>
         </figure>
         <figure class="team-frame">
-          <div class="plate">
+          <div class="plate" data-cad="frame-exploded">
           <div class="frame">
             <div class="pieces" aria-hidden="true">
               <img loading="lazy" src="assets/frame-rear.webp" alt="" class="rear">
@@ -503,20 +511,20 @@
       </header>
       <div class="gallery">
         <figure>
+          <div class="plate" data-cad="mk4s"><span class="shot"><img src="assets/mk4s.png" alt="Three-quarter view of the MK4S enclosure with a rigid lid, four corner posts and two clear doors" loading="lazy"></span>
+            <a href="assets/mk4s.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open CAD model in a new tab</span></a>
+          </div>
+          <figcaption class="no-js">CAD model</figcaption>
+        </figure>
+        <figure>
           <div class="plate"><span class="shot"><img src="assets/mk4s-build.jpg" alt="Prusa MK4S in the completed workshop enclosure with doors, handles and overhead filament spools" loading="lazy"></span>
             <a href="assets/mk4s-build.jpg" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Workshop build in a new tab</span></a>
           </div>
           <figcaption class="no-js">Workshop build</figcaption>
         </figure>
-        <figure>
-          <div class="plate"><span class="shot"><img src="assets/mk4s.png" alt="Three-quarter view of the MK4S enclosure with a rigid lid, four corner posts and two clear doors" loading="lazy"></span>
-            <a href="assets/mk4s.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open CAD model in a new tab</span></a>
-          </div>
-          <figcaption class="no-js">CAD model</figcaption>
-        </figure>
         <div class="choices js" role="group" aria-label="Project media">
-          <button type="button" aria-pressed="true">Workshop build</button>
-          <button type="button" aria-pressed="false">CAD model</button>
+          <button type="button" aria-pressed="true">CAD model</button>
+          <button type="button" aria-pressed="false">Workshop build</button>
         </div>
       </div>
       <div class="notes">
@@ -524,9 +532,9 @@
         <section><h3>In the workshop</h3><p>The built enclosure leaves room for filament spools above the printer. The stand below it keeps tools, spare filament and a drawer within reach.</p></section>
       </div>
       <div class="parts">
-        <figure><a class="part-link" href="assets/mk4s-hinge.png" target="_blank" rel="noopener" aria-label="Open Upper front hinge at full size"><img src="assets/mk4s-hinge.png" alt="Upper front hinge detail" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a><figcaption>Upper front hinge</figcaption></figure>
-        <figure><a class="part-link" href="assets/mk4s-corner.png" target="_blank" rel="noopener" aria-label="Open Front right corner at full size"><img src="assets/mk4s-corner.png" alt="Front right corner detail" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a><figcaption>Front right corner</figcaption></figure>
-        <figure><a class="part-link" href="assets/mk4s-profile.png" target="_blank" rel="noopener" aria-label="Open 40 × 40 mm profile at full size"><img src="assets/mk4s-profile.png" alt="40 × 40 mm profile detail" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a><figcaption>40 × 40 mm profile</figcaption></figure>
+        <figure data-cad="mk4s-hinge"><a class="part-link" href="assets/mk4s-hinge.png" target="_blank" rel="noopener" aria-label="Open Upper front hinge at full size"><img src="assets/mk4s-hinge.png" alt="Upper front hinge detail" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a><figcaption>Upper front hinge</figcaption></figure>
+        <figure data-cad="mk4s-corner"><a class="part-link" href="assets/mk4s-corner.png" target="_blank" rel="noopener" aria-label="Open Front right corner at full size"><img src="assets/mk4s-corner.png" alt="Front right corner detail" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a><figcaption>Front right corner</figcaption></figure>
+        <figure data-cad="mk4s-profile"><a class="part-link" href="assets/mk4s-profile.png" target="_blank" rel="noopener" aria-label="Open 40 × 40 mm profile at full size"><img src="assets/mk4s-profile.png" alt="40 × 40 mm profile detail" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a><figcaption>40 × 40 mm profile</figcaption></figure>
       </div>
     </article>
     <article class="study" id="n2-detail">
@@ -537,7 +545,7 @@
       </header>
       <div class="gallery">
         <figure>
-          <div class="plate"><span class="shot"><img src="assets/n2.png" alt="Ten rollers across an extrusion frame with gusseted legs and four levelling feet" loading="lazy"></span>
+          <div class="plate" data-cad="n2"><span class="shot"><img src="assets/n2.png" alt="Ten rollers across an extrusion frame with gusseted legs and four levelling feet" loading="lazy"></span>
             <a href="assets/n2.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Assembly in a new tab</span></a>
           </div>
           <figcaption class="no-js">Assembly</figcaption>
@@ -548,8 +556,8 @@
         <section><h3>Support frame</h3><p>Four legs carry the bed down to individual feet. Lower crossmembers tie the legs together and triangular gussets brace the upper corners.</p></section>
       </div>
       <div class="parts">
-        <figure><a class="part-link" href="assets/n2-roller.png" target="_blank" rel="noopener" aria-label="Open Roller and shaft at full size"><img src="assets/n2-roller.png" alt="Roller with two grooves, a bearing cap and a protruding shaft" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a><figcaption>Roller and shaft</figcaption></figure>
-        <figure><a class="part-link" href="assets/n2-control.png" target="_blank" rel="noopener" aria-label="Open Separate controller study at full size"><img src="assets/n2-control.png" alt="Separate Interroll control module with connector banks at each end" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a><figcaption>Separate controller study</figcaption></figure>
+        <figure data-cad="n2-roller"><a class="part-link" href="assets/n2-roller.png" target="_blank" rel="noopener" aria-label="Open Roller and shaft at full size"><img src="assets/n2-roller.png" alt="Roller with two grooves, a bearing cap and a protruding shaft" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a><figcaption>Roller and shaft</figcaption></figure>
+        <figure data-cad="n2-control"><a class="part-link" href="assets/n2-control.png" target="_blank" rel="noopener" aria-label="Open Separate controller study at full size"><img src="assets/n2-control.png" alt="Separate Interroll control module with connector banks at each end" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a><figcaption>Separate controller study</figcaption></figure>
       </div>
     </article>
     <article class="study" id="micro-drone-detail">
@@ -562,6 +570,20 @@
         <p class="lead">I built a motion capture system to guide a micro-drone indoors without GPS. Two modified PlayStation Eye cameras track three infrared LEDs to measure the drone’s position and orientation.</p>
       </header>
       <div class="gallery">
+        <figure id="mocap-assembled">
+          <div class="plate" data-cad="mocap-assembled">
+            <span class="shot"><img src="assets/mocap-assembled.webp" width="2400" height="1600" alt="V1 assembly with the blue LED carrier under the black frame and the battery connector exposed at the rear" loading="lazy"></span>
+            <a href="assets/mocap-assembled.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open the assembled V1 frame</span></a>
+          </div>
+          <figcaption class="no-js">V1 assembly with the carrier highlighted in blue</figcaption>
+        </figure>
+        <figure id="mocap-exploded">
+          <div class="plate" data-cad="mocap-exploded">
+            <span class="shot"><img src="assets/mocap-exploded.webp" width="2400" height="1600" alt="Exploded SOLIDWORKS assembly showing how the V1 frame, blue three-arm carrier and battery fit together" loading="lazy"></span>
+            <a href="assets/mocap-exploded.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open the exploded V1 assembly</span></a>
+          </div>
+          <figcaption class="no-js">V1 frame, marker carrier and battery</figcaption>
+        </figure>
         <figure id="mocap-builds">
           <div class="build-pair">
             <a class="part-link" href="assets/mocap-v1.webp" target="_blank" rel="noopener">
@@ -611,20 +633,6 @@
           </div>
           <figcaption class="no-js">Labelled components on both drones</figcaption>
         </figure>
-        <figure id="mocap-assembled">
-          <div class="plate">
-            <span class="shot"><img src="assets/mocap-assembled.webp" width="2400" height="1600" alt="V1 assembly with the blue LED carrier under the black frame and the battery connector exposed at the rear" loading="lazy"></span>
-            <a href="assets/mocap-assembled.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open the assembled V1 frame</span></a>
-          </div>
-          <figcaption class="no-js">V1 assembly with the carrier highlighted in blue</figcaption>
-        </figure>
-        <figure id="mocap-exploded">
-          <div class="plate">
-            <span class="shot"><img src="assets/mocap-exploded.webp" width="2400" height="1600" alt="Exploded SOLIDWORKS assembly showing how the V1 frame, blue three-arm carrier and battery fit together" loading="lazy"></span>
-            <a href="assets/mocap-exploded.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open the exploded V1 assembly</span></a>
-          </div>
-          <figcaption class="no-js">V1 frame, marker carrier and battery</figcaption>
-        </figure>
         <figure id="mocap-drawing">
           <div class="plate">
             <span class="shot"><img src="assets/mocap-carrier.png" width="2103" height="1428" alt="Dimensioned V1 carrier drawing with three LED seats 50 mm from the centre and an open-ended battery channel" loading="lazy"></span>
@@ -633,12 +641,12 @@
           <figcaption class="no-js">V1 carrier drawing in millimetres</figcaption>
         </figure>
         <div class="choices js" role="group" aria-label="Micro-drone hardware views">
-          <button type="button" aria-pressed="true">Builds</button>
+          <button type="button" aria-pressed="true">V1 assembled</button>
+          <button type="button" aria-pressed="false">V1 exploded</button>
+          <button type="button" aria-pressed="false">Builds</button>
           <button type="button" aria-pressed="false">Top view</button>
           <button type="button" aria-pressed="false">Underside</button>
           <button type="button" aria-pressed="false">Labels</button>
-          <button type="button" aria-pressed="false">V1 assembled</button>
-          <button type="button" aria-pressed="false">V1 exploded</button>
           <button type="button" aria-pressed="false">V1 drawing</button>
         </div>
       </div>
@@ -692,6 +700,18 @@
         <p class="lead">SolarFly is a Kirigami-inspired deployable solar array for a quadrotor. A repeating pattern of hinges lets the panels spread out above the drone. As the linkage retracts, adjacent panels fold towards each other until they stand nearly upright.</p>
       </header>
       <div class="gallery">
+        <figure id="solar-folded">
+          <div class="plate" data-cad="solar-folded"><span class="shot"><img width="1920" height="1289" src="assets/solar-folded.png" alt="Blue solar panels folded in alternating directions on top of a quadrotor platform" loading="lazy"></span>
+            <a href="assets/solar-folded.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Folded in a new tab</span></a>
+          </div>
+          <figcaption class="no-js">Folded</figcaption>
+        </figure>
+        <figure id="solar-deployed">
+          <div class="plate" data-cad="solar-expanded"><span class="shot"><img width="1920" height="1171" src="assets/solar-expanded.png" alt="Deployed blue panels above the drone" loading="lazy"></span>
+            <a href="assets/solar-expanded.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Deployed in a new tab</span></a>
+          </div>
+          <figcaption class="no-js">Deployed</figcaption>
+        </figure>
         <figure id="solar-motion">
           <div class="plate"><video controls muted loop playsinline preload="none" width="1920" height="1080" data-fps="24" aria-label="Full view of SolarFly v2 as the solar array opens and folds above the stationary frame" poster="assets/solar-video-preview.png" src="assets/solar-panel-unit.mp4"></video>
             <a href="assets/solar-panel-unit.mp4" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open the SolarFly v2 deployment video in a new tab</span></a>
@@ -704,40 +724,28 @@
           </div>
           <figcaption class="no-js">SolarFly v2 unfolding and folding on its landing gear</figcaption>
         </figure>
-        <figure id="solar-folded">
-          <div class="plate"><span class="shot"><img width="1920" height="1289" src="assets/solar-folded.png" alt="Blue solar panels folded in alternating directions on top of a quadrotor platform" loading="lazy"></span>
-            <a href="assets/solar-folded.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Folded in a new tab</span></a>
-          </div>
-          <figcaption class="no-js">Folded</figcaption>
-        </figure>
-        <figure id="solar-deployed">
-          <div class="plate"><span class="shot"><img width="1920" height="1171" src="assets/solar-expanded.png" alt="Deployed blue panels above the drone" loading="lazy"></span>
-            <a href="assets/solar-expanded.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Deployed in a new tab</span></a>
-          </div>
-          <figcaption class="no-js">Deployed</figcaption>
-        </figure>
         <figure id="solar-linkage">
-          <div class="plate"><span class="shot"><img src="assets/solar-linkage.png" alt="Cutouts in the folding links and recessed pivots at the bridge, shown with the panels hidden" loading="lazy"></span>
+          <div class="plate" data-cad="solar-linkage"><span class="shot"><img src="assets/solar-linkage.png" alt="Cutouts in the folding links and recessed pivots at the bridge, shown with the panels hidden" loading="lazy"></span>
             <a href="assets/solar-linkage.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Auxetic linkage in a new tab</span></a>
           </div>
           <figcaption class="no-js">Auxetic linkage</figcaption>
         </figure>
         <figure id="solar-frame">
-          <div class="plate"><span class="shot"><img src="assets/solar-frame.png" alt="Four legs and trussed arms around the service deck" loading="lazy"></span>
+          <div class="plate" data-cad="solar-frame"><span class="shot"><img src="assets/solar-frame.png" alt="Four legs and trussed arms around the service deck" loading="lazy"></span>
             <a href="assets/solar-frame.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Airframe in a new tab</span></a>
           </div>
           <figcaption class="no-js">Airframe</figcaption>
         </figure>
         <figure id="solar-avionics">
-          <div class="plate"><span class="shot"><img src="assets/solar-avionics.png" alt="Opened electronics cassette with connectors, heat sink and board" loading="lazy"></span>
+          <div class="plate" data-cad="solar-avionics"><span class="shot"><img src="assets/solar-avionics.png" alt="Opened electronics cassette with connectors, heat sink and board" loading="lazy"></span>
             <a href="assets/solar-avionics.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open Avionics in a new tab</span></a>
           </div>
           <figcaption class="no-js">Avionics</figcaption>
         </figure>
         <div class="choices js" role="group" aria-label="SolarFly views">
-          <button type="button" aria-pressed="true">Folding cycle</button>
-          <button type="button" aria-pressed="false">Folded</button>
+          <button type="button" aria-pressed="true">Folded</button>
           <button type="button" aria-pressed="false">Deployed</button>
+          <button type="button" aria-pressed="false">Folding cycle</button>
           <button type="button" aria-pressed="false">Auxetic linkage</button>
           <button type="button" aria-pressed="false">Airframe</button>
           <button type="button" aria-pressed="false">Avionics</button>

@@ -243,6 +243,46 @@ dialog::backdrop{background:rgba(10,15,21,.64);backdrop-filter:blur(5px)}
 .part-link .icon{position:absolute;right:8px;bottom:8px;background:#0d2943d9;color:white;width:27px;height:27px;padding:7px;border-radius:50%}
 .part-link:hover .icon,.part-link:focus-visible .icon{background:#114f7b}
 .part-link:focus-visible{outline-offset:-3px}
+
+/* The original still and full-size link stay in place until 3D is ready. */
+.cad-part{position:relative;margin-bottom:10px}
+.cad-part .part-link{margin:0}
+.cad-loading::after{content:"Loading 3D…";position:absolute;top:10px;left:10px;background:#fffffff2;color:var(--body);padding:5px 8px;border-radius:6px;font-size:.75rem;pointer-events:none;animation:cad-loading .01s .35s backwards}
+@keyframes cad-loading{from{opacity:0}}
+.cad-ready>:is(.shot,.frame,.full,.part-link){visibility:hidden}
+.cad-view{position:absolute;inset:0;isolation:isolate;container-type:inline-size;color:var(--body);background:radial-gradient(ellipse at 49% 34%,#fafcff,#e4edf4);font-size:.82rem;letter-spacing:-.01em;line-height:1.2}
+.cad-view canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab;touch-action:none;user-select:none}
+.cad-view canvas:active{cursor:grabbing}
+.cad-view :focus-visible{outline:3px solid #1c71be;outline-offset:-3px}
+.cad-tools,.cad-hint,.cad-render{display:flex;align-items:center;position:absolute}
+.cad-hint,.cad-caption{pointer-events:none;user-select:none}
+.cad-hint{top:14px;left:16px;gap:6px}
+.cad-hint .icon{width:21px;height:21px}
+.cad-render{top:10px;right:10px;gap:4px;padding:7px 8px;border-radius:6px;font-weight:530}
+.cad-render .icon{width:15px;height:15px}
+.cad-caption{position:absolute;left:16px;bottom:20px;font-size:.8rem}
+.cad-tools{bottom:12px;right:12px;background:#ffffffeb;border:1px solid #d2dfea;border-radius:9px;box-shadow:0 2px 6px #142f4810}
+.cad-tools button{display:grid;place-items:center;width:38px;height:36px;border-radius:8px;color:var(--ink)}
+.cad-tools .icon{width:18px;height:18px}
+.cad-tools button:hover,.cad-render:hover{color:var(--accent);background:white}
+.cad-tools button:last-child{background:var(--ink);color:white}
+.cad-tools button:last-child:hover{background:var(--accent)}
+.cad-pop{width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0}
+.cad-pop .cad-tools{bottom:max(16px,env(safe-area-inset-bottom))}
+.cad-part .cad-hint{left:8px;top:7px}
+.cad-part .cad-tools{right:7px;bottom:7px;border:none;background:none}
+.cad-part .cad-tools button{border-radius:50%;height:29px;width:29px}
+.cad-part .cad-tools .icon{width:14px;height:14px}
+.cad-part :is(.cad-hint span,.cad-render,.cad-tools button:not(:last-child)){display:none}
+.cad-ready:has(>.frame.moving)>.cad-view{visibility:hidden}
+.cad-ready>.frame.moving{visibility:visible}
+@container (max-width:520px){
+  .cad-hint{top:9px;left:10px;font-size:.76rem}
+  .cad-render{top:5px;right:4px;font-size:.76rem}
+  .cad-tools{bottom:6px;right:6px}
+  .cad-tools button{width:34px;height:33px}
+  .cad-caption{left:10px;bottom:10px;width:100px;font-size:.73rem}
+}
 .study .report,.file{margin-top:22px}
 .study .report:hover{background:var(--paper)}
 .file{display:inline-block;font-size:.94rem;font-weight:550;text-decoration:underline;text-underline-offset:4px}

@@ -49,6 +49,7 @@ for (const button of many('.switch button')) {
     render.alt = (assembled ? 'Assembled' : 'Exploded') + ' view of the KEVIN external frame with orange end caps';
     render.src = 'assets/frame-' + button.dataset.state + '.webp';
     one('.team-frame .full').href = render.src;
+    frame.parentElement.dataset.cad = assembled ? 'frame-front' : 'frame-exploded';
     frameTimer = setTimeout(() => frame.classList.remove('moving'), animate ? 705 : 0);
   };
 }
@@ -371,7 +372,7 @@ dialog.addEventListener('click', event => {
       event.clientY < box.top || event.clientY > box.bottom) closeStudy();
 });
 dialog.addEventListener('keydown', event => {
-  if (event.target.closest('video,.solar-controls,.fan-comparison,.flow-viewer') || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.target.closest('video,.solar-controls,.fan-comparison,.flow-viewer,.cad-view') || event.altKey || event.ctrlKey || event.metaKey) return;
   const delta = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
   if (!delta) return;
   event.preventDefault();
