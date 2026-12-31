@@ -121,21 +121,18 @@ sup{font:500 .95rem/1 var(--mono);vertical-align:top;display:inline-block;margin
   z-index:1;background:#fffffff5;box-shadow:0 1px 4px #0d294324,0 0 0 1px #0d29430a}
 .cover .cad-logo{pointer-events:none}
 .list .cad-logo{top:5px;left:5px;width:21px;height:21px;padding:3px;border-radius:5px}
-.micro-drone .cad-logo{left:auto;right:12px}
-.list .micro-drone .cad-logo{right:5px}
 .clip .cad-logo{width:30px;height:30px;padding:4px}
 .shot,.panels{display:grid;place-items:center;width:100%;height:100%;overflow:hidden;position:relative}
 .shot img,.panels img{position:absolute;object-fit:contain;height:100%;inset:0}
 .cover .shot img,.cover video{transition:scale .42s cubic-bezier(.32,0,.22,1)}
-.project:not(.micro-drone):hover .shot img,.project:hover .cover video{scale:1.035}
+.project:hover .shot img,.project:hover .cover video{scale:1.035}
 .mk4s .model,.eic .cover,.n2 .cover{background:#e5e8ec}
 .collection:not(.list) :is(.eic,.n2) .cover .shot img{object-fit:cover}
 .mk4s .cover{grid-template-columns:1fr 1fr;background:white;gap:2px}
 .collection:not(.list) .mk4s .model img{width:162%;max-width:none;left:-31%}
 .mk4s .build img{object-fit:cover;object-position:61% 30%;width:138%;height:138%;inset:-14% auto auto -32%}
 .list .mk4s .cover{gap:1px}
-.micro-drone .cover{background:#e6eef4}
-.micro-drone .cover .shot img{object-fit:contain;background:#f3f8fc}
+.micro-drone .cover .shot img{object-fit:cover;object-position:50% 41%}
 .aircraft .cover{background:#c6c6c6}
 .aircraft .cover video{position:absolute;width:118%;max-width:none;clip-path:inset(5% 0 0)}
 .underwater .cover,.plate:has(.studio){background:radial-gradient(ellipse at 45% 20%,#f7fbff,#dce9f5)}
@@ -218,7 +215,6 @@ dialog::backdrop{background:rgba(10,15,21,.64);backdrop-filter:blur(5px)}
 .plate video+.full{top:14px}
 .plate .shot{max-width:100%}
 .plate .shot:not(.studio) img{padding:16px;mix-blend-mode:multiply}
-.plate img[src$="micro-drone-comparison.png"]{max-width:680px;margin:auto}
 :is(#eic-detail,#mk4s-detail,#n2-detail,#solar-detail) .plate{background:#e9edf0}
 :is(#eic-detail,#mk4s-detail,#n2-detail,#solar-detail) .plate .shot img{padding:0;mix-blend-mode:normal}
 #solar-motion .plate{height:auto;aspect-ratio:16/9;max-width:100%}
@@ -252,6 +248,52 @@ dialog::backdrop{background:rgba(10,15,21,.64);backdrop-filter:blur(5px)}
 .file{display:inline-block;font-size:.94rem;font-weight:550;text-decoration:underline;text-underline-offset:4px}
 #library figure{margin-bottom:16px}
 #library .study{border-top:1px solid var(--line)}
+
+/* Micro-drone comparisons and test recordings */
+.mocap-heading,.study-jump{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.study-jump{color:var(--accent);font-size:.92rem;font-weight:560;padding-block:7px;white-space:nowrap}
+.study-jump:hover{text-decoration:underline;text-underline-offset:4px}
+.study-jump .icon{width:16px}
+.build-pair{display:grid;grid-template-columns:1fr 1fr;gap:4px;aspect-ratio:2.18;border-radius:11px;overflow:hidden}
+#mocap-builds .build-pair{grid-template-columns:1.23fr 1fr}
+.build-pair .part-link{margin:0;background:var(--paper)}
+.build-pair img{position:absolute;inset:0;height:100%;object-fit:cover}
+.build-pair span{position:absolute;left:10px;top:10px;padding:4px 9px;background:#0d2943e8;color:white;border-radius:5px;font:500 .86rem/1.35 var(--mono)}
+#micro-drone-detail .plate{height:auto;aspect-ratio:2.18}
+#micro-drone-detail .plate img{padding:0;mix-blend-mode:normal}
+:is(#mocap-assembled,#mocap-exploded) .plate{background:#e9edf0}
+#micro-drone-detail .gh{color:var(--accent);margin-top:14px}
+#micro-drone-detail .gh:hover{text-decoration:underline;text-underline-offset:4px}
+.mocap-section{scroll-margin-top:64px;margin-top:32px;padding-top:30px;border-top:1px solid var(--line)}
+.mocap-section h3{margin-bottom:12px;font-size:1.55rem}
+.mocap-section p,.flight-tests figcaption{color:var(--body);letter-spacing:-.014em;line-height:1.62}
+.optics{margin-top:18px}
+.optics .part-link{background:white;border:1px solid var(--line);border-radius:10px 10px 0 0}
+.optics img{aspect-ratio:1;padding:6px}
+.optics figure:first-child img{object-fit:cover;object-position:50% 35%;padding:0}
+.marker-map{margin-block:20px}
+.marker-map img{aspect-ratio:1604/459}
+.flight-tests{margin-top:20px;gap:24px}
+.flight-tests video{aspect-ratio:4/3;border-radius:10px;background:#101721}
+.flight-tests figcaption{font-size:.95rem}
+.flight-tests strong{display:block;margin:14px 0 6px;color:var(--ink);font:600 1.14rem/1.25 var(--display)}
+@media(max-width:720px){
+  .mocap-heading .eyebrow span{display:none}
+  .build-pair span{top:5px;left:5px;font-size:.72rem;padding:2px 6px}
+  #micro-drone-detail .plate{aspect-ratio:1.5}
+  #micro-drone-detail .full{width:26px;height:26px;bottom:5px;right:5px}
+  #micro-drone-detail .full .icon{width:13px}
+  #micro-drone-detail .choices{display:grid;grid-template-columns:repeat(12,1fr)}
+  #micro-drone-detail .choices button{grid-column:span 3;padding:11px 1px}
+  #micro-drone-detail .choices button:nth-child(n+5){grid-column:span 4}
+  .mocap-section{margin-top:26px;padding-top:24px}
+  .mocap-section h3{font-size:1.38rem}
+  .marker-map{margin-block:16px}
+}
+@media(max-width:380px){
+  .mocap-heading .eyebrow::before{display:none}
+  #micro-drone-detail .choices button{font-size:.76rem}
+}
 
 @media(min-width:1660px){.copy{padding-block:64px}}
 @media(max-width:1210px){
@@ -408,5 +450,5 @@ dialog::backdrop{background:rgba(10,15,21,.64);backdrop-filter:blur(5px)}
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important}
-  .project:not(.micro-drone):hover .shot img,.project:hover .cover video{scale:1}
+  .project:hover .shot img,.project:hover .cover video{scale:1}
 }

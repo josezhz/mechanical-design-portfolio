@@ -309,10 +309,17 @@ function hideStudy() {
 }
 function route() {
   const hash = location.hash.slice(1);
-  const figure = document.getElementById(hash);
-  if (figure?.matches('.study .gallery figure')) {
-    const project = figure.closest('.study');
-    openStudy(project, many('.gallery figure', project).indexOf(figure));
+  const target = document.getElementById(hash);
+  if (target?.matches('.study section[tabindex="-1"]')) {
+    const project = target.closest('.study');
+    if (current !== project) openStudy(project);
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'start' });
+    return;
+  }
+  if (target?.matches('.study .gallery figure')) {
+    const project = target.closest('.study');
+    openStudy(project, many('.gallery figure', project).indexOf(target));
     return;
   }
   const study = studies.find(item => item.id === hash || (hash === 'micro-detail' && item.id === 'micro-drone-detail'));
@@ -340,11 +347,12 @@ function step(direction) {
   openStudy(browse[index]);
 }
 
-for (const link of many('a[href$="-detail"]')) {
+for (const link of many('a[href$="-detail"], .study-jump')) {
   link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
-    history.pushState({ fromIndex: true }, '', link.hash);
+    if (link.matches('.study-jump')) history.replaceState(history.state, '', link.hash);
+    else history.pushState({ fromIndex: true }, '', link.hash);
     route();
   });
 }

@@ -16,8 +16,8 @@
   <link rel="icon" href="assets/favicon.svg?v=7" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/x525-gear-down.png" as="image">
-  <link rel="stylesheet" href="styles.css?v=13">
-  <script defer src="script.js?v=10"></script>
+  <link rel="stylesheet" href="styles.css?v=14">
+  <script defer src="script.js?v=11"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -165,13 +165,13 @@
         </article>
         <article class="project micro-drone" id="micro-drone" data-kind="Robotics">
           <div class="cover">
-            <span class="shot"><img src="assets/micro-drone-comparison.png" alt="Six labelled photographs comparing the V1 and V2 micro-drone frames, motors, electronics and batteries" loading="lazy"></span>
-            <img class="cad-logo" src="assets/fusion.png" width="96" height="96" alt="Modelled in Autodesk Fusion" title="Autodesk Fusion">
+            <span class="shot"><img src="assets/mocap-v2.webp" width="1400" height="1400" alt="Brushless micro-drone with three infrared LEDs on white arms between the propellers" loading="lazy"></span>
+            <img class="cad-logo" src="assets/solidworks.png" width="96" height="96" alt="V1 carrier modelled in SOLIDWORKS" title="SOLIDWORKS · V1 carrier">
           </div>
           <div class="summary">
             <span class="kind">Robotics</span>
-            <h3><a href="#micro-drone-detail" title="CAD model in Autodesk Fusion">Micro-drone prototypes</a></h3>
-            <p>Brushed and brushless hardware layouts</p>
+            <h3><a href="#micro-drone-detail">MoCap drone control</a></h3>
+            <p>Indoor flight with two infrared cameras</p>
           </div>
           <span aria-hidden="true" class="open"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
         </article>
@@ -480,22 +480,136 @@
     </article>
     <article class="study" id="micro-drone-detail">
       <header>
-        <p class="eyebrow">Hardware / V1 and V2</p>
-        <h2 id="micro-drone-title">Micro-drone prototypes</h2>
-        <p class="lead">Changing the motors also changed where the battery, receiver and flight controller could fit. The same three views of each prototype make those differences visible.</p>
+        <div class="mocap-heading">
+          <p class="eyebrow">Final year project <span>/ 2025–26</span></p>
+          <a class="study-jump" href="#mocap-flight"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Flight tests</a>
+        </div>
+        <h2 id="micro-drone-title">MoCap drone control</h2>
+        <p class="lead">I built a motion capture system to guide a micro-drone indoors without GPS. Two modified PlayStation Eye cameras track three infrared LEDs to measure the drone’s position and orientation.</p>
       </header>
       <div class="gallery">
-        <figure>
-          <div class="plate"><span class="shot"><img src="assets/micro-drone-comparison.png" alt="Six labelled photographs comparing the V1 and V2 micro-drone frames, motors, electronics and batteries" loading="lazy"></span>
-            <a href="assets/micro-drone-comparison.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open V1 and V2 in a new tab</span></a>
+        <figure id="mocap-builds">
+          <div class="build-pair">
+            <a class="part-link" href="assets/mocap-v1.webp" target="_blank" rel="noopener">
+              <img src="assets/mocap-v1.webp" width="1600" height="1200" alt="ESP-Drone board and three white marker arms on the brushed quadrotor" loading="lazy">
+              <span>V1</span><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>
+            </a>
+            <a class="part-link" href="assets/mocap-v2.webp" target="_blank" rel="noopener">
+              <img src="assets/mocap-v2.webp" width="1400" height="1400" alt="Receiver stacked above the flight controller on the brushless quadrotor" loading="lazy">
+              <span>V2</span><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>
+            </a>
           </div>
-          <figcaption class="no-js">V1 and V2</figcaption>
+          <figcaption class="no-js">Brushed and brushless prototypes</figcaption>
         </figure>
+        <figure id="mocap-top">
+          <div class="build-pair">
+            <a class="part-link" href="assets/mocap-v1-top.webp" target="_blank" rel="noopener">
+              <img src="assets/mocap-v1-top.webp" width="1400" height="1400" alt="Top view of the front, left and right markers on the black frame" loading="lazy">
+              <span>V1</span><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>
+            </a>
+            <a class="part-link" href="assets/mocap-v2-top.webp" target="_blank" rel="noopener">
+              <img src="assets/mocap-v2-top.webp" width="1400" height="1400" alt="Top view of the white frame, ESP32 receiver and three-bladed propellers" loading="lazy">
+              <span>V2</span><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>
+            </a>
+          </div>
+          <figcaption class="no-js">Board and marker placement from above</figcaption>
+        </figure>
+        <figure id="mocap-underside">
+          <div class="build-pair">
+            <a class="part-link" href="assets/mocap-v1-base.webp" target="_blank" rel="noopener">
+              <img src="assets/mocap-v1-base.webp" width="1400" height="1400" alt="Underside of the combined battery holder and LED carrier with wiring along the arms" loading="lazy">
+              <span>V1</span><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>
+            </a>
+            <a class="part-link" href="assets/mocap-v2-base.webp" target="_blank" rel="noopener">
+              <img src="assets/mocap-v2-base.webp" width="1400" height="1400" alt="450 mAh cell running lengthwise between the four motor mounts" loading="lazy">
+              <span>V2</span><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>
+            </a>
+          </div>
+          <figcaption class="no-js">Battery placement from below</figcaption>
+        </figure>
+        <figure id="mocap-parts">
+          <div class="plate">
+            <picture class="shot">
+              <source type="image/webp" srcset="assets/mocap-parts.webp">
+              <img src="assets/micro-drone-comparison.png" alt="Six labelled photographs locate the LEDs, battery holder, motors, receiver and flight controller on the two builds" loading="lazy">
+            </picture>
+            <a href="assets/mocap-parts.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open the labelled hardware comparison</span></a>
+          </div>
+          <figcaption class="no-js">Labelled components on both drones</figcaption>
+        </figure>
+        <figure id="mocap-assembled">
+          <div class="plate">
+            <span class="shot"><img src="assets/mocap-assembled.webp" width="2400" height="1600" alt="V1 assembly with the blue LED carrier under the black frame and the battery connector exposed at the rear" loading="lazy"></span>
+            <a href="assets/mocap-assembled.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open the assembled V1 frame</span></a>
+          </div>
+          <figcaption class="no-js">V1 assembly with the carrier highlighted in blue</figcaption>
+        </figure>
+        <figure id="mocap-exploded">
+          <div class="plate">
+            <span class="shot"><img src="assets/mocap-exploded.webp" width="2400" height="1600" alt="Exploded SOLIDWORKS assembly showing how the V1 frame, blue three-arm carrier and battery fit together" loading="lazy"></span>
+            <a href="assets/mocap-exploded.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open the exploded V1 assembly</span></a>
+          </div>
+          <figcaption class="no-js">V1 frame, marker carrier and battery</figcaption>
+        </figure>
+        <figure id="mocap-drawing">
+          <div class="plate">
+            <span class="shot"><img src="assets/mocap-carrier.png" width="2103" height="1428" alt="Dimensioned V1 carrier drawing with three LED seats 50 mm from the centre and an open-ended battery channel" loading="lazy"></span>
+            <a href="assets/mocap-carrier.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open the dimensioned V1 carrier drawing</span></a>
+          </div>
+          <figcaption class="no-js">V1 carrier drawing in millimetres</figcaption>
+        </figure>
+        <div class="choices js" role="group" aria-label="Micro-drone hardware views">
+          <button type="button" aria-pressed="true">Builds</button>
+          <button type="button" aria-pressed="false">Top view</button>
+          <button type="button" aria-pressed="false">Underside</button>
+          <button type="button" aria-pressed="false">Labels</button>
+          <button type="button" aria-pressed="false">V1 assembled</button>
+          <button type="button" aria-pressed="false">V1 exploded</button>
+          <button type="button" aria-pressed="false">V1 drawing</button>
+        </div>
       </div>
       <div class="notes">
-        <section><h3>V1 · Brushed motors</h3><p>A white carrier holds a single-cell LiPo battery beneath the board. Its extended arms put the infrared LEDs outside the central electronics.</p></section>
-        <section><h3>V2 · Brushless motors</h3><p>The second frame carries brushless motors, an ESP32 receiver and a separate flight controller. The underside view shows how the battery sits between the motor mounts.</p></section>
+        <section>
+          <h3>V1 · Brushed motors</h3>
+          <p>I designed a carrier to hold a single-cell LiPo beneath the ESP-Drone board. Its three arms place the LEDs between the motors. In the CAD model, the blue carrier’s 16 × 7 mm channel leaves 0.25 mm of clearance on each side of the cell.</p>
+          <a href="https://github.com/josezhz/mocap-drone-control" target="_blank" rel="noopener" class="gh"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>V1 source code</a>
+        </section>
+        <section>
+          <h3>V2 · Brushless motors</h3>
+          <p>I stacked an ESP32 receiver above a separate flight controller and tucked the 450 mAh battery between the motor mounts. In this <a class="cad-source" href="assets/mocap-architecture.png" target="_blank" rel="noopener">control system</a>, the receiver corrects position and heading while Betaflight stabilises the drone.</p>
+          <a href="https://github.com/josezhz/mocap-drone-control/tree/feature/betaflight-fc" target="_blank" rel="noopener" class="gh"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>V2 Betaflight source code</a>
+        </section>
       </div>
+      <section class="mocap-section">
+        <h3>Converting the cameras to infrared</h3>
+        <p>I designed a 3D-printed mount with an M12 × 0.5 thread to hold a night-vision lens over the camera sensor. A piece of floppy disk film blocks visible light so the three LEDs stand out against the room.</p>
+        <div class="parts optics">
+          <figure><a class="part-link" href="assets/mocap-camera.webp" target="_blank" rel="noopener"><img src="assets/mocap-camera.webp" alt="Modified PlayStation Eye in its white housing at the edge of the test area" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a><figcaption>Camera in place</figcaption></figure>
+          <figure><a class="part-link" href="assets/mocap-assembly.webp" target="_blank" rel="noopener"><img src="assets/mocap-assembly.webp" alt="Exploded view of the lens, printed mount and PlayStation Eye circuit board" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a><figcaption>Lens assembly</figcaption></figure>
+          <figure><a class="part-link" href="assets/mocap-mount.webp" target="_blank" rel="noopener"><img src="assets/mocap-mount.webp" alt="Drawing of the lens mount with a threaded bore and two 1.3 mm fixing holes" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a><figcaption>Mount drawing</figcaption></figure>
+          <figure><a class="part-link" href="assets/mocap-filter.webp" target="_blank" rel="noopener"><img src="assets/mocap-filter.webp" alt="Optical path from the film cap through the infrared lens to the sensor" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a><figcaption>Light filter</figcaption></figure>
+        </div>
+      </section>
+      <section class="mocap-section">
+        <h3>Tracking three markers</h3>
+        <p>The side LEDs sit 100 mm apart, with the front LED 50 mm ahead of their midpoint. My Python tracker triangulates each LED from two camera views and fits that triangle to the three points to find the drone’s position and orientation. An ESP32-S3 sends both to the drone over ESP-NOW.</p>
+        <a class="part-link marker-map" href="assets/mocap-markers.webp" target="_blank" rel="noopener"><img src="assets/mocap-markers.webp" width="1604" height="459" alt="The tracker compares possible LED pairings, checks how the 3D points project back into each image and assigns the three markers to the airframe" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a>
+        <p>With the drone stationary, the tracker estimated its pose in all 677 samples. The markers fit the model with a mean error of 2.52 mm. The mean error in the drone’s 3D position was 119 mm.</p>
+      </section>
+      <section class="mocap-section" id="mocap-flight" tabindex="-1" aria-labelledby="flight-tests-title">
+        <h3 id="flight-tests-title">Flight tests</h3>
+        <p>The tracking loop averaged 60.48 Hz in one test session. The recordings pair flight footage with the measured trajectory.</p>
+        <div class="notes flight-tests">
+          <figure>
+            <video controls muted playsinline preload="none" width="1152" height="864" src="assets/mocap-altitude.mp4" poster="assets/mocap-altitude.jpg" aria-label="Take-off and landing with altitude plotted in metres" aria-describedby="altitude-result"></video>
+            <figcaption id="altitude-result"><strong>Take-off and landing</strong>The drone climbed to the 0.7 m target and held near that height before descending. In a separate <a class="cad-source" href="assets/mocap-yaw.webp" target="_blank" rel="noopener">yaw test</a>, it turned from 0° to 90°.</figcaption>
+          </figure>
+          <figure>
+            <video controls muted playsinline preload="none" width="1152" height="864" src="assets/mocap-position.mp4" poster="assets/mocap-position.jpg" aria-label="Horizontal position after a sideways pull, with the X and Y traces in metres" aria-describedby="position-result"></video>
+            <figcaption id="position-result"><strong>Horizontal position hold</strong>After a sideways pull, the drone overshot the target several times. The swings narrowed but persisted. The next steps are to rebalance the airframe and retune the attitude controller.</figcaption>
+          </figure>
+        </div>
+      </section>
     </article>
     <article class="study" id="solar-detail">
       <header>
