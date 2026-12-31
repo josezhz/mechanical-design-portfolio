@@ -101,15 +101,18 @@ loops.set(aircraft, slideshow);
 for (const button of many('.motion-btn')) {
   const media = one('video,[data-cycle]', button.parentElement);
   const movie = media.tagName === 'VIDEO';
+  const inStudy = !!media.closest('.study');
   const poster = media.getAttribute('src');
   if (movie) {
     media.autoplay = false;
+    media.controls = false;
     media.muted = true;
     media.pause();
   }
   const loop = { visible: false, paused: reduced.matches };
   loop.update = () => {
-    const running = loop.visible && !loop.paused && !document.hidden && !dialog.open;
+    const running = loop.visible && !loop.paused && !document.hidden &&
+      (dialog.open ? dialog.contains(media) : !inStudy);
     one('use', button).setAttribute('href', loop.paused ? '#i-play' : '#i-pause');
     button.setAttribute('aria-label', (loop.paused ? 'Play ' : 'Pause ') + button.dataset.motion);
     if (movie) {

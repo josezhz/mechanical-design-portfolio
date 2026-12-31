@@ -9,7 +9,7 @@ The site is plain HTML, CSS and JavaScript. Each study has a permanent link. All
 | Study | What to look for |
 | --- | --- |
 | [AgriFly](https://josezhz.github.io/mechanical-design-portfolio/#eic-detail) | Drone-based solution for vertical farm monitoring with a forward-facing camera and curved propeller guards. |
-| [X-525 aircraft](https://josezhz.github.io/mechanical-design-portfolio/#aircraft-detail) | Aircraft turntable, control surface animations, dimensioned drawing and [structural analysis report](assets/aircraft-design-report.pdf). |
+| [X-525 aircraft](https://josezhz.github.io/mechanical-design-portfolio/#aircraft-detail) | Aircraft turntable, control surface animations, dimensioned drawing, [structural analysis report](assets/aircraft-design-report.pdf) and [Fluent airflow study](https://josezhz.github.io/mechanical-design-portfolio/#x525-cfd). |
 | [KEVIN 3.3.0 AUV](https://josezhz.github.io/mechanical-design-portfolio/#underwater-detail) | Zhang Haozhe designed the soft gripper and hydrophone unit. [Explore the 24-part hydrophone case](https://josezhz.github.io/mechanical-design-portfolio/#hydrophone-case). The team vehicle and external frame provide context for both subsystems. |
 | [DIY 3D printer enclosure](https://josezhz.github.io/mechanical-design-portfolio/#mk4s-detail) | Side-by-side CAD and workshop views of the Prusa MK4S enclosure with corner, hinge and extrusion details. |
 | [Gravity roller conveyor](https://josezhz.github.io/mechanical-design-portfolio/#n2-detail) | Ten rollers on a one-metre support frame, a roller and shaft detail, and a separate controller study. |
@@ -19,6 +19,8 @@ The site is plain HTML, CSS and JavaScript. Each study has a permanent link. All
 AgriFly, the MK4S enclosure and the conveyor have 11 studio renders at 2520 × 1680. Select an assembly or component to open the full-size image. The [before-and-after comparisons](Comparisons/) pair each new render with its previous view. Some camera angles differ.
 
 The Blender models for these three studies use Fusion geometry, component dimensions and photographs. Reconstructed details include small fittings, propeller surfaces, enclosure hardware and controller markings.
+
+The X-525 airflow study uses a separate reconstruction from the aircraft drawings. ANSYS Fluent solved steady, inviscid flow at 60 m/s and zero angle of attack on a 460,007-cell half model. The [streamline animation](assets/x525-streamlines.mp4) traces the steady velocity field in slow motion. The [surface contours](assets/x525-pressure.webp) and [nacelle section](assets/x525-nacelle.webp) show static pressure relative to the outlet. The open ducts have no fan or thrust model. The results illustrate flow patterns and exclude skin friction.
 
 The [SolarFly video](assets/solar-panel-unit.mp4) and [looping GIF](assets/solar-unfold-fold.gif) show the same 2.83-second cycle from a fixed camera. The 1080p video runs at 24 fps. Select half speed or pause and use the slider’s arrow keys to step through individual frames.
 

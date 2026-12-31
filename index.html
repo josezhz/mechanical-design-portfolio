@@ -16,8 +16,8 @@
   <link rel="icon" href="assets/favicon.svg?v=7" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/x525-gear-down.png" as="image">
-  <link rel="stylesheet" href="styles.css?v=14">
-  <script defer src="script.js?v=11"></script>
+  <link rel="stylesheet" href="styles.css?v=15">
+  <script defer src="script.js?v=12"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -122,7 +122,7 @@
           <div class="summary">
             <span class="kind">Aerospace</span>
             <h3><a href="#aircraft-detail" title="CAD model in Autodesk Fusion">X-525 aircraft</a></h3>
-            <p>Airframe design and structural analysis</p>
+            <p>Airframe design, structural analysis and airflow simulation</p>
           </div>
           <span aria-hidden="true" class="open"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
         </article>
@@ -279,9 +279,12 @@
     </article>
     <article class="study" id="aircraft-detail">
       <header>
-        <p class="eyebrow">MA4701 / Aircraft design</p>
+        <div class="aircraft-heading">
+          <p class="eyebrow">MA4701 / Aircraft design</p>
+          <a class="study-jump" href="#x525-cfd">Airflow study <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+        </div>
         <h2 id="aircraft-title">X-525 aircraft</h2>
-        <p class="lead">The X-525 study connects the outer shape of a twin-engine aircraft to the structure inside it. I modelled the wing and fuselage separately in ANSYS Mechanical APDL.</p>
+        <p class="lead">I modelled the X-525 in Fusion and checked the wing and fuselage under load in ANSYS Mechanical APDL. A separate Fluent study shows how air flows around the aircraft.</p>
       </header>
       <div class="gallery">
         <figure>
@@ -333,8 +336,35 @@
         <section><h3>Wing bending</h3><p>The front spar sits at 25% of the chord. For the 2.5 g case, the model fixes the wing root and applies loads at the ribs. The calculated tip displacement was 2.733 m, with a stress concentration near the front spar at the root.</p></section>
         <section><h3>Fuselage pressure</h3><p>Frames at one-metre intervals support 24 longerons spaced 15° apart. A five-metre quarter-section model predicted less than 0.6 mm of displacement under the report’s pressure load.</p></section>
       </div>
-      <p class="note">These figures are simulation results. Pages 3–9 of the report document the materials, loads and boundary conditions.</p>
+      <p class="note">Pages 3–9 of the design report cover the materials, loads and boundary conditions for the structural simulations.</p>
       <a href="assets/aircraft-design-report.pdf" target="_blank" rel="noopener" class="report"><svg class="icon" aria-hidden="true"><use href="#i-pdf"/></svg>Design report <span>PDF</span></a>
+      <section class="airflow" id="x525-cfd" tabindex="-1" aria-labelledby="airflow-title">
+        <p class="eyebrow">ANSYS Fluent / External flow</p>
+        <h3 id="airflow-title">Airflow around the X-525</h3>
+        <p>With a 60 m/s free stream at zero angle of attack, air slows at the nose and speeds up over the wing. Colour shows air speed along each streamline. The markers trace the steady flow in slow motion.</p>
+        <div class="clip">
+          <video controls muted loop playsinline preload="none" aria-label="Streamlines coloured by air speed around the X-525, with markers travelling from nose to tail" poster="assets/x525-streamlines.webp" src="assets/x525-streamlines.mp4"></video>
+          <button class="motion-btn js" data-motion="airflow animation" aria-label="Pause airflow animation"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
+          <a class="full" href="assets/x525-streamlines.mp4" target="_blank" rel="noopener" aria-label="Open the streamline animation in a new tab"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a>
+        </div>
+        <div class="notes pressure-views">
+          <figure>
+            <a class="part-link" href="assets/x525-pressure.webp" target="_blank" rel="noopener">
+              <img src="assets/x525-pressure.webp" width="2560" height="1440" loading="lazy" alt="Surface pressure contours on the X-525 with higher pressure in red at the nose and lower pressure in blue across the upper wing">
+              <svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>
+            </a>
+            <figcaption><strong>Surface pressure</strong>Pressure at the nose reaches about 2.0 kPa above the outlet pressure. Across most of the upper wing, it falls below that reference.</figcaption>
+          </figure>
+          <figure>
+            <a class="part-link" href="assets/x525-nacelle.webp" target="_blank" rel="noopener">
+              <img src="assets/x525-nacelle.webp" width="2560" height="1440" loading="lazy" alt="Pressure contours in a vertical section through the open engine nacelle, pylon and wing, 7.92 metres from the centreline">
+              <svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>
+            </a>
+            <figcaption><strong>Through the nacelle</strong>This section cuts through the engine centreline. Pressure drops sharply as air rounds the inlet lip. The duct is open, with no fan or thrust model.</figcaption>
+          </figure>
+        </div>
+        <p class="note">The CFD model follows the aircraft drawings, with approximate airfoil and duct profiles. Fluent solved steady, inviscid flow on a 460,007-cell mesh covering half the aircraft. The views mirror the results across the centreline. This study excludes skin friction and cannot predict total drag.</p>
+      </section>
     </article>
     <article class="study" id="underwater-detail">
       <header>
