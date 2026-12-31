@@ -101,7 +101,6 @@ loops.set(aircraft, slideshow);
 for (const button of many('.motion-btn')) {
   const media = one('video,[data-cycle]', button.parentElement);
   const movie = media.tagName === 'VIDEO';
-  const inStudy = !!media.closest('.study');
   const poster = media.getAttribute('src');
   if (movie) {
     media.autoplay = false;
@@ -111,8 +110,7 @@ for (const button of many('.motion-btn')) {
   }
   const loop = { visible: false, paused: reduced.matches };
   loop.update = () => {
-    const running = loop.visible && !loop.paused && !document.hidden &&
-      (dialog.open ? dialog.contains(media) : !inStudy);
+    const running = loop.visible && !loop.paused && !document.hidden && !dialog.open;
     one('use', button).setAttribute('href', loop.paused ? '#i-play' : '#i-pause');
     button.setAttribute('aria-label', (loop.paused ? 'Play ' : 'Pause ') + button.dataset.motion);
     if (movie) {
@@ -373,7 +371,7 @@ dialog.addEventListener('click', event => {
       event.clientY < box.top || event.clientY > box.bottom) closeStudy();
 });
 dialog.addEventListener('keydown', event => {
-  if (event.target.closest('video,.solar-controls,.fan-comparison') || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.target.closest('video,.solar-controls,.fan-comparison,.flow-viewer') || event.altKey || event.ctrlKey || event.metaKey) return;
   const delta = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
   if (!delta) return;
   event.preventDefault();

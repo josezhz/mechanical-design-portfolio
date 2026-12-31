@@ -22,7 +22,9 @@ The Blender models for these three studies use Fusion geometry, component dimens
 
 The X-525 airflow study compares [unpowered](assets/x525-speed-off.webp) and [powered](assets/x525-speed-on.webp) nacelles on the same 553,721-cell half model. At 60 m/s and zero angle of attack, a uniform 3.0 kPa pressure rise across each actuator disk raised mean axial speed at the disk from 45.2 to 80.2 m/s. The two engines share the same setting by symmetry. The assumed pressure rise illustrates the effect of a fan. The steady, inviscid model omits blade rotation, combustion and skin friction and cannot establish engine performance or total drag.
 
-ANSYS Fluent 2026 R1 Student rendered the [streamlines](assets/x525-streamlines.webp), [surface pressure](assets/x525-pressure.webp), [nacelle pressure section](assets/x525-nacelle.webp) and speed comparison. The [six-second camera sweep](assets/x525-streamlines.mp4) shows the steady solution from below and above. The web images preserve the original Fluent scales and labels. The geometry is a separate reconstruction from the aircraft drawings.
+In the [interactive airflow viewer](https://josezhz.github.io/mechanical-design-portfolio/#x525-cfd), drag to rotate the X-525, pinch to zoom or use the controls to expand the view. With the canvas focused, use the arrow keys to rotate, + and − to zoom, Space to pause and Home to reset the view. Switching the disks on or off changes the streamlines and the speed section together while preserving the camera angle.
+
+The 3D viewer animates markers at one eighth of the travel speed exported from the two steady Fluent solutions. Colour indicates local speed on a 45–95 m/s scale, with end colours for values outside this range. ANSYS Fluent 2026 R1 Student rendered the original [powered streamlines](assets/x525-streamlines.webp), [surface pressure](assets/x525-pressure.webp), [nacelle pressure section](assets/x525-nacelle.webp), speed comparisons and [camera sweep](assets/x525-streamlines.mp4). Those files remain available without WebGL. The geometry is a separate reconstruction from the aircraft drawings.
 
 The [SolarFly video](assets/solar-panel-unit.mp4) and [looping GIF](assets/solar-unfold-fold.gif) show the same 2.83-second cycle from a fixed camera. The 1080p video runs at 24 fps. Select half speed or pause and use the slider’s arrow keys to step through individual frames.
 
@@ -39,6 +41,7 @@ For a local preview of the repository, run `python -m http.server 8000 --bind 12
 - Edit the project index and corresponding study together in `index.html`. Keep them in the same order and preserve the existing fragment IDs for shared links.
 - `styles.css` contains the responsive layout, aircraft views and frame positions. The five frame images share a single orthographic camera.
 - `script.js` manages the aircraft view selector, frame, filters, media playback and project reader. Visitors can close the reader with Escape and move between projects with the left and right arrow keys. When a media choice has focus, the arrow keys change that selection instead.
+- `airflow.js` renders the X-525 in WebGL 2. When the viewer enters the viewport, it loads `assets/x525-tracks.js` with a reduced display surface and the two sets of sampled paths, speeds and travel times. The native plot remains visible when 3D rendering is unavailable.
 - The index pauses off-screen motion and respects reduced-motion preferences. The project text and media also remain accessible without JavaScript.
 - GitHub Pages publishes the root of `main`. No package installation or build is required.
 
