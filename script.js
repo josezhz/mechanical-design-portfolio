@@ -36,8 +36,9 @@ document.addEventListener('keydown', event => {
 
 // All three frame parts use the same orthographic camera as the two finished renders.
 let frameTimer;
-for (const button of many('.switch button')) {
+for (const button of many('.team-frame .switch button')) {
   button.onclick = () => {
+    if (button.closest('.cad-view')) return;
     if (button.getAttribute('aria-pressed') === 'true') return;
     select(button);
     const assembled = button.dataset.state === 'assembled';
@@ -49,7 +50,6 @@ for (const button of many('.switch button')) {
     render.alt = (assembled ? 'Assembled' : 'Exploded') + ' view of the KEVIN external frame with orange end caps';
     render.src = 'assets/frame-' + button.dataset.state + '.webp';
     one('.team-frame .full').href = render.src;
-    frame.parentElement.dataset.cad = assembled ? 'frame-front' : 'frame-exploded';
     frameTimer = setTimeout(() => frame.classList.remove('moving'), animate ? 705 : 0);
   };
 }

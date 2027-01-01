@@ -255,12 +255,11 @@ dialog::backdrop{background:rgba(10,15,21,.64);backdrop-filter:blur(5px)}
 .cad-view canvas:active{cursor:grabbing}
 .cad-view :focus-visible{outline:3px solid #1c71be;outline-offset:-3px}
 .cad-tools,.cad-hint,.cad-render{display:flex;align-items:center;position:absolute}
-.cad-hint,.cad-caption{pointer-events:none;user-select:none}
+.cad-hint{pointer-events:none;user-select:none}
 .cad-hint{top:14px;left:16px;gap:6px}
 .cad-hint .icon{width:21px;height:21px}
 .cad-render{top:10px;right:10px;gap:4px;padding:7px 8px;border-radius:6px;font-weight:530}
 .cad-render .icon{width:15px;height:15px}
-.cad-caption{position:absolute;left:16px;bottom:20px;font-size:.8rem}
 .cad-tools{bottom:12px;right:12px;background:#ffffffeb;border:1px solid #d2dfea;border-radius:9px;box-shadow:0 2px 6px #142f4810}
 .cad-tools button{display:grid;place-items:center;width:38px;height:36px;border-radius:8px;color:var(--ink)}
 .cad-tools .icon{width:18px;height:18px}
@@ -274,14 +273,20 @@ dialog::backdrop{background:rgba(10,15,21,.64);backdrop-filter:blur(5px)}
 .cad-part .cad-tools button{border-radius:50%;height:29px;width:29px}
 .cad-part .cad-tools .icon{width:14px;height:14px}
 .cad-part :is(.cad-hint span,.cad-render,.cad-tools button:not(:last-child)){display:none}
-.cad-ready:has(>.frame.moving)>.cad-view{visibility:hidden}
-.cad-ready>.frame.moving{visibility:visible}
+#hydrophone-case figcaption .switch,.cad-ready .frame.moving .pieces{display:none}
+.cad-view .switch{position:absolute;bottom:12px;left:12px;background:#fffffff2;box-shadow:0 2px 6px #142f4810}
+.cad-view .switch button{padding:8px 11px}
+.cad-pop .switch{bottom:max(16px,env(safe-area-inset-bottom))}
+@container (max-width:489px){
+  .cad-view .switch{left:50%;transform:translateX(-50%);bottom:47px}
+  .cad-view:has(.switch) .cad-tools{left:50%;right:auto;transform:translateX(-50%)}
+  .cad-view .switch button{font-size:.76rem;gap:5px;padding:7px 9px}
+}
 @container (max-width:520px){
   .cad-hint{top:9px;left:10px;font-size:.76rem}
   .cad-render{top:5px;right:4px;font-size:.76rem}
   .cad-tools{bottom:6px;right:6px}
   .cad-tools button{width:34px;height:33px}
-  .cad-caption{left:10px;bottom:10px;width:100px;font-size:.73rem}
 }
 .study .report,.file{margin-top:22px}
 .study .report:hover{background:var(--paper)}

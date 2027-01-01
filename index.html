@@ -16,9 +16,9 @@
   <link rel="icon" href="assets/favicon.svg?v=7" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/x525-gear-down.png" as="image">
-  <link rel="stylesheet" href="styles.css?v=18">
-  <script defer src="script.js?v=15"></script>
-  <script defer src="cad.js?v=1"></script>
+  <link rel="stylesheet" href="styles.css?v=19">
+  <script defer src="script.js?v=16"></script>
+  <script defer src="cad.js?v=2"></script>
   <script defer src="airflow.js?v=1"></script>
 </head>
 <body id="top">
@@ -293,8 +293,8 @@
       </header>
       <div class="gallery">
         <figure>
-          <div class="plate" data-cad="x525"><span class="shot"><img src="assets/x525-flight.png" alt="X-525 aircraft with its landing gear retracted" loading="lazy"></span>
-            <a href="assets/x525-flight.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open the original Fusion render</span></a>
+          <div class="plate" data-cad="x525"><span class="shot"><img src="assets/x525-gear-down.png" alt="Original X-525 Fusion assembly showing both engines, cabin windows and extended landing gear" loading="lazy"></span>
+            <a href="assets/x525-gear-down.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open the original Fusion render</span></a>
           </div>
           <figcaption class="no-js">Airframe</figcaption>
         </figure>
@@ -335,7 +335,7 @@
           <figcaption class="no-js">Aileron</figcaption>
         </figure>
         <div class="choices js" role="group" aria-label="Project media">
-          <button type="button" aria-pressed="true">Airframe</button>
+          <button type="button" aria-pressed="true">CAD model</button>
           <button type="button" aria-pressed="false">Turntable</button>
           <button type="button" aria-pressed="false">Drawing</button>
           <button type="button" aria-pressed="false">Rudder</button>
@@ -451,7 +451,13 @@
             </picture>
             <a href="assets/kevin-case-exploded.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open exploded hydrophone case in a new tab</span></a>
           </div>
-          <figcaption class="no-js">Exploded case</figcaption>
+          <figcaption>
+            <span class="no-js">Exploded case</span>
+            <div class="switch js" role="group" aria-label="Hydrophone case configuration">
+              <button type="button" aria-pressed="true" data-state="exploded"><svg class="icon" aria-hidden="true"><use href="#i-explode"/></svg>Exploded</button>
+              <button type="button" aria-pressed="false" data-state="assembled"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg>Assembled</button>
+            </div>
+          </figcaption>
         </figure>
         <figure>
           <div class="plate" data-cad="kevin-arm"><span class="shot studio arm"><img width="2000" height="1440" src="assets/kevin-arm.webp" alt="Single-axis arm linkage and the gripper together" loading="lazy"></span>
@@ -490,7 +496,7 @@
           <button type="button" aria-pressed="true">Vehicle</button>
           <button type="button" aria-pressed="false">Soft gripper</button>
           <button type="button" aria-pressed="false">Hydrophone unit</button>
-          <button type="button" aria-pressed="false">Exploded case</button>
+          <button type="button" aria-pressed="false">Hydrophone case</button>
           <button type="button" aria-pressed="false">Arm linkage</button>
           <button type="button" aria-pressed="false">Underside</button>
           <button type="button" aria-pressed="false">Team frame</button>

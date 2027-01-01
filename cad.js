@@ -9,22 +9,33 @@
   async function load(name) {
     // Classic scripts also work when the portfolio is opened locally via file://.
     const source = document.createElement('script');
-    source.src = 'assets/cad/' + name + '.js';
+    source.src = 'assets/cad/' + name + '.js?v=2';
     try {
       await new Promise((resolve, reject) => {
         source.onload = resolve;
         source.onerror = reject;
         document.head.append(source);
       });
-      const {count, groups, view, keel, data} = source.model;
-      const compressed = Uint8Array.from(atob(data), c => c.charCodeAt(0));
+      const {count, groups, view, keel, data, hulls, decal} = source.model;
+      const raw = atob(data);
+      const compressed = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i++) compressed[i] = raw.charCodeAt(i);
       const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
       const bytes = await new Response(stream).arrayBuffer();
       // xyz (3 signed shorts), normal (3 signed bytes), ambient occlusion (1 byte).
       // The triangle indices start on a 4-byte boundary after the vertex data.
       const vertices = new Int16Array(bytes, 0, count * 5);
       const indices = new (count < 65536 ? Uint16Array : Uint32Array)(bytes, (count * 10 + 3) & ~3);
-      return {vertices, indices, groups, view, keel};
+      const mesh = {vertices, indices, groups, view, keel, hulls};
+      if (decal) {
+        const image = new Image();
+        image.src = 'data:image/png;base64,' + decal.png;
+        try {
+          await image.decode();
+          mesh.decal = {image, frame: decal.frame};
+        } catch { /* Keep the CAD visible if the decal cannot be decoded. */ }
+      }
+      return mesh;
     } finally {
       source.remove();
     }
@@ -58,10 +69,13 @@
       layout(location=2) in float occlusion;
       uniform mat3 view;
       uniform vec4 frame;
+      uniform vec3 translation;
+      out vec3 local;
       out vec3 N;
       out float ao;
       void main() {
-        vec3 p = view * position;
+        vec3 p = view * (position + translation);
+        local = position;
         gl_Position = vec4(p.xy * frame.xy + frame.zw, -p.z, 1.);
         N = view * normal;
         ao = occlusion;
@@ -70,6 +84,9 @@
       precision highp float;
       in vec3 N;
       in float ao;
+      in vec3 local;
+      uniform sampler2D decal;
+      uniform vec4 placement;
       uniform vec4 tint;
       uniform vec2 finish;
       out vec4 colour;
@@ -86,7 +103,19 @@
         float strip = smoothstep(.74 - rough * .5, .82, dot(r, key));
         float highlight = pow(max(0.,dot(r,fill)), 5. / rough);
         float studio = .4 + .34 * abs(r.y) + .83 * strip + .53 * highlight;
-        vec3 base = tint.rgb * mix(diffuse, studio, metal);
+        vec3 paint = tint.rgb;
+        // Project the original Fusion tail marking onto both sides of the fin.
+        if (placement.z != 0.) {
+          vec2 delta = local.yz - placement.xy;
+          vec2 uv = vec2(dot(delta, placement.zw) * sign(local.x),
+                         dot(delta, vec2(placement.w, -placement.z)) *
+                         float(textureSize(decal, 0).x) / float(textureSize(decal, 0).y)) + .5;
+          if (all(greaterThanEqual(uv, vec2(0))) && all(lessThanEqual(uv, vec2(1)))) {
+            vec4 label = texture(decal,uv);
+            paint = mix(paint,label.rgb,label.a);
+          }
+        }
+        vec3 base = paint * mix(diffuse, studio, metal);
         base += (.035 + .05 * metal) * (strip + highlight) + .085 * edge;
         base *= mix(.32, 1., ao);
         float alpha = tint.a + (1. - tint.a) * edge * .55;
@@ -97,6 +126,13 @@
     gl.useProgram(program);
     const uniform = key => gl.getUniformLocation(program, key);
     const view = uniform('view'), frame = uniform('frame'), tint = uniform('tint'), finish = uniform('finish');
+    const translation = uniform('translation');
+    const placement = uniform('placement');
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
     gl.vertexAttribPointer(0, 3, gl.SHORT, true, 10, 0);
@@ -106,7 +142,7 @@
     gl.enable(gl.DEPTH_TEST);
     gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     let current;
-    return (mesh, context, matrix, framing) => {
+    return (mesh, context, matrix, framing, progress) => {
       if (gl.isContextLost()) throw Error('3D context lost');
       const {width, height} = context.canvas;
       if (stage.width !== width) stage.width = width;
@@ -114,6 +150,12 @@
       gl.viewport(0, 0, width, height);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       if (mesh !== current) {
+        if (mesh.decal) {
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, mesh.decal.image);
+          gl.uniform4fv(placement, mesh.decal.frame);
+        } else {
+          gl.uniform4f(placement, 0, 0, 0, 0);
+        }
         gl.bufferData(gl.ARRAY_BUFFER, mesh.vertices, gl.STATIC_DRAW);
         gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.indices, gl.STATIC_DRAW);
         current = mesh;
@@ -122,12 +164,18 @@
       gl.uniform4fv(frame, framing);
       const size = mesh.indices.BYTES_PER_ELEMENT;
       let offset = 0;
-      for (const [count, r, g, b, a, metal, rough] of mesh.groups) {
+      gl.uniform3f(translation, 0, 0, 0);
+      for (const [count, r, g, b, a, metal, rough, part] of mesh.groups) {
+        if (part !== undefined) {
+          const [dx, dy, dz] = mesh.hulls[part];
+          gl.uniform3f(translation, dx * progress, dy * progress, dz * progress);
+        }
         if (a < 1) {
           gl.enable(gl.BLEND);
           gl.depthMask(false);
         }
-        gl.uniform4f(tint, r, g, b, a);
+        // As the clear case closes more panels overlap in front of the board.
+        gl.uniform4f(tint, r, g, b, a < 1 ? a * (1 - .5 * progress) : a);
         gl.uniform2f(finish, metal, rough);
         gl.drawElements(gl.TRIANGLES, count, size === 2 ? gl.UNSIGNED_SHORT : gl.UNSIGNED_INT, offset);
         offset += size * count;
@@ -141,15 +189,22 @@
 
   // A new projection is fitted on resize. Rotating a long part can reduce the
   // scale to keep its tips in view, but never cancels the visitor's own zoom.
-  function bounds(vertices, m) {
+  function bounds(mesh, m, progress) {
     let left = Infinity, bottom = Infinity, right = -Infinity, top = -Infinity;
-    for (let i = 0; i < vertices.length; i += 5) {
-      const x = vertices[i], y = vertices[i + 1], z = vertices[i + 2];
-      const a = x*m[0] + y*m[3] + z*m[6], b = x*m[1] + y*m[4] + z*m[7];
-      left = Math.min(left, a);
-      right = Math.max(right, a);
-      bottom = Math.min(bottom, b);
-      top = Math.max(top, b);
+    // Assembly hulls use the same translation as the display geometry, so
+    // fitting during assembly needs only the outermost points of each part.
+    const stride = mesh.hulls ? 3 : 5;
+    for (const [dx, dy, dz, vertices] of mesh.hulls || [[0, 0, 0, mesh.vertices]]) {
+      const shift = 32767 * progress;
+      const tx = dx * shift, ty = dy * shift, tz = dz * shift;
+      for (let i = 0; i < vertices.length; i += stride) {
+        const x = vertices[i]+tx, y = vertices[i+1]+ty, z = vertices[i+2]+tz;
+        const a = x*m[0] + y*m[3] + z*m[6], b = x*m[1] + y*m[4] + z*m[7];
+        left = Math.min(left, a);
+        right = Math.max(right, a);
+        bottom = Math.min(bottom, b);
+        top = Math.max(top, b);
+      }
     }
     return [(right + left)/65534, (top + bottom)/65534, (right - left)/32767, (top - bottom)/32767];
   }
@@ -188,9 +243,6 @@
       <div class="cad-tools">
         ${tool('minus','Zoom out')}${tool('plus','Zoom in')}${tool('reset','Reset view')}${tool('zoom','Expand model')}
       </div>`;
-    if (host.dataset.cad === 'x525') {
-      surface.insertAdjacentHTML('beforeend', '<span class="cad-caption">Simplified CFD airframe</span>');
-    }
     slot.append(surface);
     const canvas = surface.querySelector('canvas');
     const context = canvas.getContext('2d');
@@ -198,6 +250,9 @@
     const expand = surface.querySelector('[data-action="zoom"]');
     const pointers = new Map();
     let mesh, matrix, home, loaded, modal, pending, fit, portrait;
+    const configuration = host.parentElement.querySelector('.switch');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let position = 0, target = 0, previousTime = 0;
     let zoom = 1, x = 0, y = 0, moved = false;
     const limit = value => Math.max(.45, Math.min(6, value));
     const reset = () => {
@@ -210,13 +265,22 @@
     function fallback() {
       surface.hidden = true;
       slot.classList.remove('cad-ready');
+      if (configuration) host.parentElement.querySelector('figcaption').append(configuration);
       modal?.close();
       mesh = null;
     }
 
-    function paint() {
+    function paint(time) {
       pending = null;
       if (!mesh || !canvas.clientWidth || !canvas.clientHeight) return;
+      if (position !== target) {
+        const step = reducedMotion.matches ? 1 : Math.max(0, time - previousTime) / 880;
+        previousTime = time;
+        position = target ? Math.min(1, position+step) : Math.max(0, position-step);
+        fit = null;
+        if (position !== target) schedule();
+      }
+      const progress = position * position * (3 - 2 * position);
       const w = canvas.clientWidth, h = canvas.clientHeight;
       const scale = Math.min(2, Math.max(1.25, devicePixelRatio), 2400/Math.max(w,h));
       const width = Math.round(w*scale), height = Math.round(h*scale);
@@ -238,16 +302,17 @@
       const compact = small && !modal;
       const availableW = w*(compact ? .90 : .92);
       const padding = w < 690 ? 88 : 70;
-      const availableH = compact ? h*.85 : Math.min(h*.90, Math.max(h*.55, h-padding));
+      const stacked = configuration && w < 490;
+      const availableH = compact ? h*.85 : Math.min(h*.90, Math.max(h*.45, h-padding-(stacked ? 41 : 0)));
       function scaleFor(box) {
         return Math.min(availableW / box[2], availableH / box[3]);
       }
-      if (!fit) fit = scaleFor(bounds(mesh.vertices, home));
-      const box = bounds(mesh.vertices, matrix);
+      if (!fit) fit = scaleFor(bounds(mesh, home, progress));
+      const box = bounds(mesh, matrix, progress);
       const size = Math.min(fit, scaleFor(box))*zoom;
       try {
-        const lift = compact ? 0 : 6;
-        draw(mesh, context, matrix, [2*size/w, 2*size/h, 2*(x-box[0]*size)/w, 2*(y+lift-box[1]*size)/h]);
+        const lift = compact ? 0 : stacked ? 26 : configuration ? 12 : 6;
+        draw(mesh, context, matrix, [2*size/w, 2*size/h, 2*(x-box[0]*size)/w, 2*(y+lift-box[1]*size)/h], progress);
       } catch {
         fallback();
         draw = null;
@@ -260,9 +325,6 @@
 
     async function show() {
       const name = host.dataset.cad;
-      if (mesh && loaded === name) return schedule();
-      const previous = mesh;
-      if (previous) fallback();
       try {
         draw ||= createRenderer();
         slot.classList.add('cad-loading');
@@ -271,14 +333,21 @@
         mesh = next;
         loaded = name;
         home = (name === 'kevin-keel' ? mesh.keel : mesh.view).slice();
-        if (!previous) reset();
-        fit = null;
+        reset();
         portrait = false;
         const title = small ? host.querySelector('figcaption').textContent :
-          host.querySelector('.render,img').alt;
+          configuration?.getAttribute('aria-label') || (host.querySelector('.render') || host.querySelector('img')).alt;
         canvas.setAttribute('aria-label', title + '. Drag or use arrow keys to rotate. Plus and minus zoom. Home resets.');
         link.href = original.href;
         link.setAttribute('aria-label', 'Open original render in a new tab');
+        if (configuration) {
+          position = target = Number(configuration.querySelector('[data-state=assembled]').getAttribute('aria-pressed') === 'true');
+          if (name === 'kevin-case-exploded') {
+            link.firstChild.textContent = 'Labelled view ';
+            link.setAttribute('aria-label','Open the labelled exploded view in a new tab');
+          }
+          surface.append(configuration);
+        }
         slot.classList.add('cad-ready');
         surface.hidden = false;
         schedule();
@@ -290,9 +359,21 @@
     }
     new ResizeObserver(schedule).observe(canvas);
     new MutationObserver(() => { link.href = original.href; }).observe(original, {attributes:true, attributeFilter:['href']});
-    if (host.closest('.team-frame')) {
-      new MutationObserver(show).observe(host, {attributes:true, attributeFilter:['data-cad']});
-    }
+    // Reverse at the current position, even when dragging or expanded. The
+    // same canvas, camera and geometry stay in use throughout the transition.
+    configuration?.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button || !mesh) return;
+      const next = Number(button.dataset.state === 'assembled');
+      if (target === next) return;
+      for (const peer of configuration.querySelectorAll('button')) {
+        peer.setAttribute('aria-pressed', String(peer === button));
+      }
+      target = next;
+      previousTime = performance.now();
+      if (loaded === 'frame-exploded') link.href = 'assets/frame-' + button.dataset.state + '.webp';
+      schedule();
+    });
 
     function toggleSize() {
       if (modal) return modal.close();
