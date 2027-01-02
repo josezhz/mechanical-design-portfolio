@@ -9,7 +9,8 @@
   async function load(name) {
     // Classic scripts also work when the portfolio is opened locally via file://.
     const source = document.createElement('script');
-    source.src = 'assets/cad/' + name + '.js?v=2';
+    const version = name.startsWith('mocap-') ? 3 : 2;
+    source.src = 'assets/cad/' + name + '.js?v=' + version;
     try {
       await new Promise((resolve, reject) => {
         source.onload = resolve;
@@ -371,6 +372,7 @@
       }
       target = next;
       previousTime = performance.now();
+      if (button.dataset.render) link.href = button.dataset.render;
       if (loaded === 'frame-exploded') link.href = 'assets/frame-' + button.dataset.state + '.webp';
       schedule();
     });

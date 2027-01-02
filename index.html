@@ -16,9 +16,9 @@
   <link rel="icon" href="assets/favicon.svg?v=7" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/x525-gear-down.png" as="image">
-  <link rel="stylesheet" href="styles.css?v=19">
+  <link rel="stylesheet" href="styles.css?v=20">
   <script defer src="script.js?v=16"></script>
-  <script defer src="cad.js?v=2"></script>
+  <script defer src="cad.js?v=3"></script>
   <script defer src="airflow.js?v=1"></script>
 </head>
 <body id="top">
@@ -170,8 +170,8 @@
         </article>
         <article class="project micro-drone" id="micro-drone" data-kind="Robotics">
           <div class="cover">
-            <span class="shot"><img src="assets/mocap-v2.webp" width="1400" height="1400" alt="Brushless micro-drone with three infrared LEDs on white arms between the propellers" loading="lazy"></span>
-            <img class="cad-logo" src="assets/solidworks.png" width="96" height="96" alt="V1 carrier modelled in SOLIDWORKS" title="SOLIDWORKS · V1 carrier">
+            <span class="shot"><img src="assets/mocap-cad-cover.webp" width="1480" height="1000" alt="Brushed V1 and brushless V2 micro-drones with the same three-marker layout" loading="lazy"></span>
+            <img class="cad-logo" src="assets/solidworks.png" width="96" height="96" alt="Drone assemblies in SOLIDWORKS" title="SOLIDWORKS">
           </div>
           <div class="summary">
             <span class="kind">Robotics</span>
@@ -573,22 +573,22 @@
           <a class="study-jump" href="#mocap-flight"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Flight tests</a>
         </div>
         <h2 id="micro-drone-title">MoCap drone control</h2>
-        <p class="lead">I built a motion capture system to guide a micro-drone indoors without GPS. Two modified PlayStation Eye cameras track three infrared LEDs to measure the drone’s position and orientation.</p>
+        <p class="lead">I built a motion capture system to guide two micro-drones indoors without GPS. Two modified PlayStation Eye cameras track three infrared LEDs on each drone. I kept the markers in the same positions while reducing the spacing between adjacent motors from 84 to 44 mm.</p>
       </header>
       <div class="gallery">
         <figure id="mocap-assembled">
-          <div class="plate" data-cad="mocap-assembled">
-            <span class="shot"><img src="assets/mocap-assembled.webp" width="2400" height="1600" alt="V1 assembly with the blue LED carrier under the black frame and the battery connector exposed at the rear" loading="lazy"></span>
-            <a href="assets/mocap-assembled.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open the assembled V1 frame</span></a>
+          <div class="plate" data-cad="mocap-v1">
+            <span class="shot"><img src="assets/mocap-cad-v1.webp" width="2160" height="1620" alt="Brushed ESP-Drone with four two-blade propellers, the populated flight board and three white marker arms" loading="lazy"></span>
+            <a href="assets/mocap-cad-v1.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open V1 brushed drone in a new tab</span></a>
           </div>
-          <figcaption class="no-js">V1 assembly with the carrier highlighted in blue</figcaption>
+          <figcaption class="no-js">V1 brushed drone</figcaption>
         </figure>
-        <figure id="mocap-exploded">
-          <div class="plate" data-cad="mocap-exploded">
-            <span class="shot"><img src="assets/mocap-exploded.webp" width="2400" height="1600" alt="Exploded SOLIDWORKS assembly showing how the V1 frame, blue three-arm carrier and battery fit together" loading="lazy"></span>
-            <a href="assets/mocap-exploded.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open the exploded V1 assembly</span></a>
+        <figure id="mocap-v2">
+          <div class="plate" data-cad="mocap-v2">
+            <span class="shot"><img src="assets/mocap-cad-v2.webp" width="2160" height="1620" alt="Brushless V2 with three-blade propellers, a stacked receiver and flight controller, and a battery between the landing legs" loading="lazy"></span>
+            <a href="assets/mocap-cad-v2.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open V2 brushless drone in a new tab</span></a>
           </div>
-          <figcaption class="no-js">V1 frame, marker carrier and battery</figcaption>
+          <figcaption class="no-js">V2 brushless drone</figcaption>
         </figure>
         <figure id="mocap-builds">
           <div class="build-pair">
@@ -602,6 +602,39 @@
             </a>
           </div>
           <figcaption class="no-js">Brushed and brushless prototypes</figcaption>
+        </figure>
+        <figure id="mocap-exploded">
+          <div class="plate" data-cad="mocap-exploded">
+            <span class="shot"><img src="assets/mocap-exploded.webp" width="2400" height="1600" alt="V1 board above the blue three-arm LED carrier and single-cell battery" loading="lazy"></span>
+            <a href="assets/mocap-exploded.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open V1 frame, LED carrier and battery in a new tab</span></a>
+          </div>
+          <figcaption>
+            <span class="no-js">V1 frame, LED carrier and battery</span>
+            <div class="switch js" role="group" aria-label="V1 frame and battery carrier">
+              <button type="button" aria-pressed="true" data-state="exploded" data-render="assets/mocap-exploded.webp"><svg class="icon" aria-hidden="true"><use href="#i-explode"/></svg>Exploded</button>
+              <button type="button" aria-pressed="false" data-state="assembled" data-render="assets/mocap-assembled.webp"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg>Assembled</button>
+            </div>
+          </figcaption>
+        </figure>
+        <figure id="mocap-v2-structure">
+          <div class="plate" data-cad="mocap-v2-structure">
+            <span class="shot"><img src="assets/mocap-cad-v2-structure.webp" width="1760" height="1926" alt="V2 receiver plate above the frame, with the one-piece battery holder and landing legs highlighted in blue" loading="lazy"></span>
+            <a href="assets/mocap-cad-v2-structure.webp" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open V2 frame, receiver plate and landing gear in a new tab</span></a>
+          </div>
+          <figcaption>
+            <span class="no-js">V2 frame, receiver plate and landing gear</span>
+            <div class="switch js" role="group" aria-label="V2 frame, receiver plate and landing gear">
+              <button type="button" aria-pressed="true" data-state="exploded" data-render="assets/mocap-cad-v2-structure.webp"><svg class="icon" aria-hidden="true"><use href="#i-explode"/></svg>Exploded</button>
+              <button type="button" aria-pressed="false" data-state="assembled" data-render="assets/mocap-cad-v2-closed.webp"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg>Assembled</button>
+            </div>
+          </figcaption>
+        </figure>
+        <figure id="mocap-drawing">
+          <div class="plate">
+            <span class="shot"><img src="assets/mocap-carrier.png" width="2103" height="1428" alt="Dimensioned V1 carrier drawing with three LED seats 50 mm from the centre and an open-ended battery channel" loading="lazy"></span>
+            <a href="assets/mocap-carrier.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open the dimensioned V1 carrier drawing</span></a>
+          </div>
+          <figcaption class="no-js">V1 carrier drawing in millimetres</figcaption>
         </figure>
         <figure id="mocap-top">
           <div class="build-pair">
@@ -639,32 +672,35 @@
           </div>
           <figcaption class="no-js">Labelled components on both drones</figcaption>
         </figure>
-        <figure id="mocap-drawing">
-          <div class="plate">
-            <span class="shot"><img src="assets/mocap-carrier.png" width="2103" height="1428" alt="Dimensioned V1 carrier drawing with three LED seats 50 mm from the centre and an open-ended battery channel" loading="lazy"></span>
-            <a href="assets/mocap-carrier.png" target="_blank" rel="noopener" class="full"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span class="sr">Open the dimensioned V1 carrier drawing</span></a>
-          </div>
-          <figcaption class="no-js">V1 carrier drawing in millimetres</figcaption>
-        </figure>
         <div class="choices js" role="group" aria-label="Micro-drone hardware views">
-          <button type="button" aria-pressed="true">V1 assembled</button>
-          <button type="button" aria-pressed="false">V1 exploded</button>
+          <button type="button" aria-pressed="true">V1 CAD</button>
+          <button type="button" aria-pressed="false">V2 CAD</button>
           <button type="button" aria-pressed="false">Builds</button>
+          <button type="button" aria-pressed="false">V1 frame</button>
+          <button type="button" aria-pressed="false">V2 frame</button>
+          <button type="button" aria-pressed="false">V1 drawing</button>
           <button type="button" aria-pressed="false">Top view</button>
           <button type="button" aria-pressed="false">Underside</button>
           <button type="button" aria-pressed="false">Labels</button>
-          <button type="button" aria-pressed="false">V1 drawing</button>
         </div>
       </div>
       <div class="notes">
         <section>
           <h3>V1 · Brushed motors</h3>
-          <p>I designed a carrier to hold a single-cell LiPo beneath the ESP-Drone board. Its three arms place the LEDs between the motors. In the CAD model, the blue carrier’s 16 × 7 mm channel leaves 0.25 mm of clearance on each side of the cell.</p>
+          <a class="part-link" href="assets/mocap-cad-v1-base.webp" target="_blank" rel="noopener">
+            <img src="assets/mocap-cad-v1-base.webp" width="1760" height="1320" loading="lazy" alt="Underside of V1 showing the white three-arm carrier and its battery channel beneath the black board">
+            <svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>
+          </a>
+          <p>The ESP-Drone circuit board doubles as the frame. I designed a three-arm carrier to hold the LEDs between the propellers and the battery beneath the board. Its 16 × 7 mm channel leaves 0.25 mm on each side of the cell.</p>
           <a href="https://github.com/josezhz/mocap-drone-control" target="_blank" rel="noopener" class="gh"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>V1 source code</a>
         </section>
         <section>
           <h3>V2 · Brushless motors</h3>
-          <p>I stacked an ESP32 receiver above a separate flight controller and tucked the 450 mAh battery between the motor mounts. In this <a class="cad-source" href="assets/mocap-architecture.png" target="_blank" rel="noopener">control system</a>, the receiver corrects position and heading while Betaflight stabilises the drone.</p>
+          <a class="part-link" href="assets/mocap-cad-v2-base.webp" target="_blank" rel="noopener">
+            <img src="assets/mocap-cad-v2-base.webp" width="1760" height="1320" loading="lazy" alt="V2 from below with the 450 mAh battery held between two runners by the printed cradle">
+            <svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>
+          </a>
+          <p>I moved the LED seats into the frame and combined the battery holder and landing legs in <a class="cad-source" href="https://github.com/josezhz/mocap-drone-control/tree/feature/betaflight-fc/3dp-parts/drone" target="_blank" rel="noopener">one printed part</a>. The runners extend 15.5 mm below the frame, leaving room for the 450 mAh cell. An ESP32 receiver sits above the Betaflight controller.</p>
           <a href="https://github.com/josezhz/mocap-drone-control/tree/feature/betaflight-fc" target="_blank" rel="noopener" class="gh"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>V2 Betaflight source code</a>
         </section>
       </div>
@@ -680,7 +716,8 @@
       </section>
       <section class="mocap-section">
         <h3>Tracking three markers</h3>
-        <p>The side LEDs sit 100 mm apart, with the front LED 50 mm ahead of their midpoint. My Python tracker triangulates each LED from two camera views and fits that triangle to the three points to find the drone’s position and orientation. An ESP32-S3 sends both to the drone over ESP-NOW.</p>
+        <p>On <a class="cad-source" href="assets/mocap-cad-pair.webp" target="_blank" rel="noopener">both airframes</a>, the side LEDs sit 100 mm apart and the front LED sits 50 mm ahead of their midpoint. My Python tracker triangulates each LED from the two camera views and fits that triangle to the measured points. An ESP32-S3 sends the resulting position and orientation to the drone over ESP-NOW.</p>
+        <p>In the <a class="cad-source" href="assets/mocap-architecture.png" target="_blank" rel="noopener">V2 control system</a>, the receiver corrects position and heading while Betaflight stabilises the drone.</p>
         <a class="part-link marker-map" href="assets/mocap-markers.webp" target="_blank" rel="noopener"><img src="assets/mocap-markers.webp" width="1604" height="459" alt="The tracker compares possible LED pairings, checks how the 3D points project back into each image and assigns the three markers to the airframe" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></a>
         <p>With the drone stationary, the tracker estimated its pose in all 677 samples. The markers fit the model with a mean error of 2.52 mm. The mean error in the drone’s 3D position was 119 mm.</p>
       </section>

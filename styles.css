@@ -132,7 +132,8 @@ sup{font:500 .95rem/1 var(--mono);vertical-align:top;display:inline-block;margin
 .collection:not(.list) .mk4s .model img{width:162%;max-width:none;left:-31%}
 .mk4s .build img{object-fit:cover;object-position:61% 30%;width:138%;height:138%;inset:-14% auto auto -32%}
 .list .mk4s .cover{gap:1px}
-.micro-drone .cover .shot img{object-fit:cover;object-position:50% 41%}
+.micro-drone .cover,.micro-drone .cover .shot{background:#e9edf0}
+.collection:not(.list) .micro-drone .cover .shot img{object-fit:cover}
 .aircraft .cover{background:#c6c6c6}
 .aircraft .cover video{position:absolute;width:118%;max-width:none;clip-path:inset(5% 0 0)}
 .underwater .cover,.plate:has(.studio){background:radial-gradient(ellipse at 45% 20%,#f7fbff,#dce9f5)}
@@ -273,7 +274,7 @@ dialog::backdrop{background:rgba(10,15,21,.64);backdrop-filter:blur(5px)}
 .cad-part .cad-tools button{border-radius:50%;height:29px;width:29px}
 .cad-part .cad-tools .icon{width:14px;height:14px}
 .cad-part :is(.cad-hint span,.cad-render,.cad-tools button:not(:last-child)){display:none}
-#hydrophone-case figcaption .switch,.cad-ready .frame.moving .pieces{display:none}
+:is(#hydrophone-case,#micro-drone-detail) figcaption .switch,.cad-ready .frame.moving .pieces{display:none}
 .cad-view .switch{position:absolute;bottom:12px;left:12px;background:#fffffff2;box-shadow:0 2px 6px #142f4810}
 .cad-view .switch button{padding:8px 11px}
 .cad-pop .switch{bottom:max(16px,env(safe-area-inset-bottom))}
@@ -373,9 +374,17 @@ dialog::backdrop{background:rgba(10,15,21,.64);backdrop-filter:blur(5px)}
 .build-pair .part-link{margin:0;background:var(--paper)}
 .build-pair img{position:absolute;inset:0;height:100%;object-fit:cover}
 .build-pair span{position:absolute;left:10px;top:10px;padding:4px 9px;background:#0d2943e8;color:white;border-radius:5px;font:500 .86rem/1.35 var(--mono)}
+#micro-drone-detail .gallery figure{scroll-margin-top:74px}
 #micro-drone-detail .plate{height:auto;aspect-ratio:2.18}
 #micro-drone-detail .plate img{padding:0;mix-blend-mode:normal}
-:is(#mocap-assembled,#mocap-exploded) .plate{background:#e9edf0}
+#micro-drone-detail .plate[data-cad]{background:#e9edf0;aspect-ratio:2}
+#micro-drone-detail .notes .part-link{border-radius:10px;margin:14px 0 16px;background:#e9edf0}
+#micro-drone-detail .notes .part-link img{aspect-ratio:4/3}
+#micro-drone-detail > .notes section{display:flex;flex-direction:column;align-items:flex-start}
+#micro-drone-detail > .notes .part-link{width:100%}
+#micro-drone-detail > .notes p{flex:1}
+#micro-drone-detail .choices button{padding-inline:clamp(6px,1vw,12px)}
+.mocap-section p+p{margin-top:10px}
 #micro-drone-detail .gh{color:var(--accent);margin-top:14px}
 #micro-drone-detail .gh:hover{text-decoration:underline;text-underline-offset:4px}
 .mocap-section{scroll-margin-top:64px;margin-top:32px;padding-top:30px;border-top:1px solid var(--line)}
@@ -391,15 +400,18 @@ dialog::backdrop{background:rgba(10,15,21,.64);backdrop-filter:blur(5px)}
 .flight-tests video{aspect-ratio:4/3;border-radius:10px;background:#101721}
 .flight-tests figcaption{font-size:.95rem}
 .flight-tests strong{display:block;margin:14px 0 6px;color:var(--ink);font:600 1.14rem/1.25 var(--display)}
+@media(max-width:850px){
+  #micro-drone-detail .choices{display:grid;grid-template-columns:repeat(3,1fr)}
+  #micro-drone-detail .choices button{padding:10px 1px}
+}
 @media(max-width:720px){
   .mocap-heading .eyebrow span{display:none}
   .build-pair span{top:5px;left:5px;font-size:.72rem;padding:2px 6px}
   #micro-drone-detail .plate{aspect-ratio:1.5}
   #micro-drone-detail .full{width:26px;height:26px;bottom:5px;right:5px}
   #micro-drone-detail .full .icon{width:13px}
-  #micro-drone-detail .choices{display:grid;grid-template-columns:repeat(12,1fr)}
-  #micro-drone-detail .choices button{grid-column:span 3;padding:11px 1px}
-  #micro-drone-detail .choices button:nth-child(n+5){grid-column:span 4}
+  #micro-drone-detail .plate[data-cad]{aspect-ratio:1.35}
+  #micro-drone-detail :is(#mocap-exploded,#mocap-v2-structure) .plate{aspect-ratio:1.1}
   .mocap-section{margin-top:26px;padding-top:24px}
   .mocap-section h3{font-size:1.38rem}
   .marker-map{margin-block:16px}
